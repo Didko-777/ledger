@@ -1,8 +1,8 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ledger</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -10,55 +10,263 @@
 <meta name="apple-mobile-web-app-title" content="Ledger">
 <meta name="theme-color" content="#454138">
 <style>
-:root{color-scheme:light;--paper:#dad4bb;--paper2:#cec8ad;--ink:#454138;--mute:#6f6a59;--line:#aea992;--red:#8c4b3f;--green:#52603a}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{background:var(--paper) linear-gradient(90deg,rgba(69,65,56,.05) 1px,transparent 1px) 0 0/6px 6px;color:var(--ink);font:15px/1.35 "Bahnschrift",-apple-system,system-ui,sans-serif;letter-spacing:.03em;display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none}
-button,input,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:0;outline:none;touch-action:manipulation}
-button{min-height:44px}
-input,select{font-size:16px;padding:8px;min-width:0;width:100%;height:44px;-webkit-user-select:text;user-select:text}
-.on{background:var(--ink)!important;color:var(--paper)!important;border-color:var(--ink)!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--paper:#dad4bb;--paper2:#d1cbb0;--ink:#454138;--mute:#7d7866;--line:#b4af9a;--red:#8c4b3f;--green:#5c6b41;
+--cur:url("data:image/x-icon;base64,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") 1 1,auto}
+*{box-sizing:border-box;margin:0;padding:0;cursor:var(--cur)}
+body{font:14px/1.45 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:.04em;color:var(--ink);user-select:none}
+button,input,select{font:inherit;letter-spacing:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:0;padding:6px 10px;outline:none}
+input:focus,select:focus{border-color:var(--ink)}
+select option{background:var(--paper);color:var(--ink)}
+button:hover,button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button.on::before{content:"■ "}
+.income{color:var(--green)}.expense{color:var(--red)}.mute{color:var(--mute)}
+body.full{background:var(--paper) linear-gradient(90deg,rgba(69,65,56,.05) 1px,transparent 1px) 0 0/6px 6px;display:flex;height:100vh;overflow:hidden}
+nav{width:230px;flex:none;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;min-height:0}
+nav h1{font-weight:400;font-size:22px;letter-spacing:.35em;margin-bottom:10px}
+nav button{text-align:left;border-color:transparent;padding:3px 10px;flex:none}
+nav .side{flex:1;min-height:60px;overflow:auto;margin-bottom:8px;border-top:3px double var(--line)}nav .side h3{margin:8px 0 4px}
+.acc{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:3px 6px}.acc span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc span:last-child{white-space:nowrap}
+.acc:hover,.acc.on{background:var(--ink);color:var(--paper)}
+main{flex:1;overflow:auto;padding:22px 28px}
+h2{font-weight:400;font-size:18px;letter-spacing:.2em;text-transform:uppercase;border-bottom:3px double var(--line);padding-bottom:6px;margin:0 0 14px}
+h3{font-weight:400;letter-spacing:.15em;text-transform:uppercase;font-size:12px;color:var(--mute);margin:18px 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:10px}
+.card{background:var(--paper2);border-top:4px solid var(--ink);padding:10px 14px}
+.card b{display:block;font-weight:400;font-size:24px}
+.cards.small{grid-template-columns:repeat(4,1fr);gap:8px}.cards.small .card{border-top-width:2px;padding:6px 10px}.cards.small b{font-size:16px}
+.row{display:flex;gap:10px;align-items:center;padding:7px 8px;border-bottom:1px solid var(--line)}
+.row:hover{background:var(--paper2)}
+.row .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row button{padding:1px 8px}
+.day{display:flex;justify-content:space-between;margin:14px 0 2px;padding:3px 8px;background:var(--ink);color:var(--paper)}
+.sq{width:10px;height:10px;flex:none}
+.row.total{border-top:3px double var(--ink);border-bottom:0;font-size:16px}.row.total b{font-weight:400}
+.split{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}.split>div{flex:1;min-width:260px}
+table{width:100%;border-collapse:collapse}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}td:first-child,th:first-child{text-align:left}
+svg text{fill:var(--mute);font-size:11px}
+dialog{margin:auto;width:420px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:8px 8px 0 rgba(69,65,56,.3);padding:18px}
+dialog::backdrop{background:rgba(69,65,56,.45)}
+form{display:flex;flex-direction:column;gap:9px}form .bar{margin:0}form input,form select{width:100%}
+.lock{margin:auto;width:260px}
+/* виджет: те же размеры и цвета, что у виджета погоды Sinoptik */
+body.widget{background:transparent;overflow:hidden;letter-spacing:0;font:13px/1.35 "Bahnschrift","Segoe UI",sans-serif;color:#454138}
+#w{--glass:.30;height:488px;overflow:hidden;margin:0 6px 6px 0;background:rgba(218,212,187,var(--glass));border:1px solid rgba(69,65,56,.5);animation:fade .6s}
+@keyframes fade{from{opacity:0}}
+#w header{-webkit-app-region:drag;display:flex;align-items:center;gap:10px;background:#454138;color:#dad4bb;margin:8px 8px 0;padding:5px 10px}
+#w header .title{flex:1;font-size:18px}
+#w header .status{font-size:11px;color:#b4af9a}
+#w header button{-webkit-app-region:no-drag;background:#dad4bb;color:#454138;border:0;padding:2px 9px;font-size:11px}
+#w .body{padding:6px 16px 10px}
+.sub{font-size:12px;color:#6e695a}
+.rule{border-top:1px solid #454138;border-bottom:1px solid rgba(69,65,56,.4);height:4px;margin-top:3px}
+.now{display:grid;grid-template-columns:80px auto;grid-template-rows:56px 16px;align-content:center;column-gap:14px;height:82px}
+.now svg{width:72px;height:72px;grid-row:span 2;place-self:center}
+.now .num{font-size:52px;font-weight:300;line-height:56px;white-space:nowrap}
+.now .num.long{font-size:40px}
+.now .side{font-size:12px;color:#6e695a}
+.grid{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.box{background:rgba(180,175,154,.4);border-top:2px solid #454138;padding:3px 6px}
+.box small{display:block;font-size:9px;color:#6e695a}
+.sec{display:flex;align-items:center;gap:8px;font-size:11px;margin:8px 0 4px}
+.sec::after{content:"";flex:1;height:1px;background:rgba(69,65,56,.5)}
+.tile{background:rgba(180,175,154,.25);padding:4px 0;text-align:center;border:0;border-bottom:3px solid transparent;min-width:0}
+.tile:hover{background:rgba(180,175,154,.25);color:inherit;opacity:.75}
+.tile.today{border-bottom-color:#6e695a}
+.tile.on,.tile.on:hover{background:#454138;color:#dad4bb;opacity:1}
+.tile.on::before{content:none}
+.tile span{display:block;font-size:11px}.tile b{display:block;font-weight:400;font-size:12px}
+#w form{gap:4px;margin:0}
+#w input,#w select{background:rgba(180,175,154,.4);border:0;border-bottom:2px solid #454138;padding:4px 8px;width:100%;min-width:0}
+#w select option{background:#dad4bb}
+#w input::placeholder{color:#6e695a}
+#w form button{background:rgba(180,175,154,.4);border:0;padding:4px 8px}
+#w form button.on,#w form button:hover{background:#454138;color:#dad4bb}
+#w .row{padding:2px 0;font-size:12px;border-bottom:1px solid rgba(69,65,56,.25)}
+#w .row:hover{background:rgba(180,175,154,.4)}
+.foot{display:flex;justify-content:space-between;font-size:10px;color:#6e695a;margin-top:8px}
+#w .lock{margin:30px auto}
+
+#tip{display:none;position:fixed;z-index:30;pointer-events:none;min-width:200px;max-width:280px;background:#454138;color:#dad4bb;border:1px solid #dad4bb;outline:1px solid #454138;box-shadow:5px 5px 0 rgba(69,65,56,.35);padding:8px 10px;font:12px/1.5 "Bahnschrift","Segoe UI",sans-serif}
+#tip b{display:block;font-weight:400;font-size:14px;border-bottom:1px solid rgba(218,212,187,.5);margin-bottom:4px}
+#tip div{display:flex;justify-content:space-between;gap:16px}
+.donut circle{transition:stroke-width .15s,opacity .15s}.donut:has(circle:hover) circle{opacity:.4}.donut circle:hover{opacity:1!important;stroke-width:32}
+.bars .hit{fill:transparent}.bars .hit:hover{fill:rgba(69,65,56,.12)}
+.meter{display:flex;gap:2px;margin:6px 0}.meter i{flex:1;height:10px;border:1px solid #454138;opacity:.5}.meter i.on{background:#454138;opacity:1}
+.goal{margin-bottom:10px}.goal .bar{justify-content:space-between;margin:0}
+.wgoal{margin-top:6px}.wgoal .meter{margin:3px 0}.wgoal .meter i{height:6px}
+#lost{display:none;position:fixed;left:0;right:6px;bottom:6px;overflow:hidden;z-index:20}
+body.full #lost{right:0;bottom:0;background:var(--paper)}
+#lost canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.glitch-bars i{position:absolute;display:block;background:#454138}
+.lost-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:#454138;text-align:center}
+.lost-text .tri{font-size:34px}
+.lost-text .plate{position:relative;background:#454138;padding:8px 16px;font-size:30px;white-space:nowrap}
+.plate .m{position:relative;color:#dad4bb}.plate .r,.plate .b{position:absolute;left:16px;top:8px;opacity:.85}.plate .r{color:#c4553f}.plate .b{color:#5f9c9c}
+.lost-text .stamp{font-size:11px;color:#6e695a}
+#lost button{background:#dad4bb;border:1px solid #454138;margin-top:10px;font-size:11px}#lost button:hover{background:#454138;color:#dad4bb}
+body.lost #w .body,body.lost.full nav,body.lost.full main{visibility:hidden}
+#w .body{padding-bottom:0}
+.line{display:grid;gap:4px;height:27px}.line.a{grid-template-columns:1fr 1fr 2fr}.line.b{grid-template-columns:1fr 1fr}.line.c{grid-template-columns:3fr 1fr}
+#w form .line>*{height:27px;padding-top:0;padding-bottom:0}
+.week .tile{height:78px}
+#w .row{height:22px;display:flex;align-items:center;overflow:hidden}
+.wgoal{display:flex;align-items:center;gap:8px;font-size:11px;margin-top:6px;white-space:nowrap}.wgoal .meter{flex:1;margin:0}
+.mark{display:inline-flex;flex:none}
+.icons{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-height:360px;overflow:auto}
+.icons button{padding:5px 0;display:flex;justify-content:center}.icons button.on::before{content:none}
+.pick{display:inline-flex;padding:3px 6px!important}
+.worth{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:12px}.worth b{font-weight:300;font-size:52px;line-height:1.15;white-space:nowrap}.worth span{color:var(--mute)}
+/* поверх ui/style.css: раскладка для телефона */
+body.full{flex-direction:column;height:100vh;height:100dvh}
+header{flex:none;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;min-height:52px}
+header b{font-weight:400;font-size:18px;letter-spacing:.35em}
+header small{flex:1;font-size:10px;color:var(--line)}
+header button{border-color:var(--line);color:var(--paper);min-height:34px;padding:2px 10px;font-size:13px}
+main{min-height:0;padding:12px 14px 28px;overflow-x:hidden;overscroll-behavior:contain}
+nav{order:3;width:auto;flex-direction:row;gap:4px;border-right:0;border-top:1px solid var(--ink);background:var(--paper2);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{flex:1;min-width:0;min-height:46px;text-align:center;padding:2px;font-size:12px}
+nav button.on::before{content:none}
+nav button.plus{font-size:28px;line-height:1;border-color:var(--ink)}
+button{min-height:38px;touch-action:manipulation;-webkit-tap-highlight-color:rgba(69,65,56,.25)}
+input,select{font-size:16px;min-height:40px;max-width:100%}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;min-width:130px;background:transparent}
+input[type=color]{min-height:38px}
+h2{font-size:15px}
+.bar{gap:6px}.bar input{flex:1 1 130px;min-width:0}.bar input[type=month]{flex:1 1 150px}.bar input[type=password]{flex:1 1 100%;width:100%!important}.bar select{flex:1 1 140px;min-width:0}
+.worth{flex-direction:column;align-items:flex-start;gap:0}.worth b{font-size:40px}.worth span{font-size:12px}
+.cards{gap:6px}.card{padding:6px 8px}.card b{font-size:16px;overflow-wrap:anywhere}
+.cards.small{grid-template-columns:1fr 1fr}
+.split{gap:10px}.split>div{flex:1 1 100%!important;min-width:0!important}.split svg.donut{display:block;margin:0 auto}
+.row{gap:8px;flex-wrap:wrap;padding:8px 4px;min-height:46px}
+.row .grow{white-space:normal;flex:1 1 40%}
+.row small{display:block;font-size:12px;color:var(--mute)}
+.row input.grow{flex:1 1 40%;width:auto}
+.row button{min-height:34px;padding:1px 10px}
+.day{font-size:12px;gap:8px}
+table{font-size:12px}td,th{padding:6px 3px}
+dialog{width:calc(100vw - 20px);max-width:460px;max-height:86vh;max-height:86dvh;overflow:auto;padding:14px}
+dialog form>button{flex:none}
+.icons{grid-template-columns:repeat(6,1fr);max-height:52vh}
+#viewer{padding:6px}#viewer img{display:block;max-width:100%;max-height:80vh;margin:0 auto}
+#tip{left:10px!important;right:10px;top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:none}
+.lost-text .plate{font-size:22px}
+.lock{margin:40px auto}
+.q-two{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.q-two>*{flex:1 1 40%;min-width:0}
+.q-amount{font-size:46px;font-weight:300;text-align:center;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.q-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;max-height:214px;overflow:auto;margin-bottom:8px}
+.q-cats button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:11px;min-width:0;min-height:68px}
+.q-cats button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-cats button.on::before{content:none}
+.q-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}.q-pad button{min-height:48px;font-size:22px;user-select:none}
+.q-save{width:100%;min-height:50px;font-size:17px;border-color:var(--ink);background:var(--ink);color:var(--paper)}.q-save:disabled{opacity:.35}
+@media (hover:none){
+  button:hover:not(.on):not(.q-save){background:transparent;color:inherit;border-color:var(--line)}
+  nav button:hover:not(.on){border-color:transparent}nav button.plus:hover:not(.on){border-color:var(--ink)}
+  header button:hover:not(.on){color:var(--paper)}
+  .row:hover{background:transparent}
+  .donut:has(circle:hover) circle{opacity:1}.donut circle:hover{stroke-width:22}
+}
 </style>
 </head>
-<body>
-<style>
-header{padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:baseline}
-header b{font-weight:400;font-size:21px;letter-spacing:.3em}header span{font-size:11px}
-</style>
-<header><b>LEDGER</b><span>v0.2</span></header>
-<style>
-main{flex:1;overflow-y:auto;padding:12px 14px 20px;max-width:520px;width:100%;margin:0 auto}
-h2{font-size:12px;font-weight:400;letter-spacing:.14em;margin:16px 0 8px;display:flex;align-items:center;gap:8px}h2::before{content:"■"}h2::after{content:"";flex:1;border-top:1px solid var(--line)}
-.month{display:flex;align-items:center;justify-content:space-between}.month button{width:52px}
-.big{font-size:46px;font-weight:300;text-align:center;line-height:1.15;margin-top:6px}.sub{text-align:center;font-size:12px;color:var(--mute)}
-.boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}.boxes div{background:var(--paper2);border-top:2px solid var(--ink);padding:5px 7px}.boxes small{display:block;font-size:10px;color:var(--mute)}
-.donut{display:block;margin:4px auto 10px;width:190px;height:190px}.donut text{fill:var(--ink);text-anchor:middle}
-.row{display:flex;align-items:center;gap:10px;min-height:48px;border-bottom:1px solid var(--line);width:100%;text-align:left;border-width:0 0 1px}
-.row .grow{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row .grow small{color:var(--mute);margin-left:6px}
-.day{background:var(--ink);color:var(--paper);padding:4px 10px;margin-top:10px;font-size:13px}
-.expense{color:var(--red)}.income{color:var(--green)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.amount{font-size:52px;font-weight:300;text-align:right;border-bottom:2px solid var(--ink);margin:8px 0}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.cats button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:11px;overflow:hidden}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}.pad button{font-size:24px;min-height:50px;background:var(--paper2)}
-.primary{width:100%;background:var(--ink);color:var(--paper);margin-top:10px;font-size:17px}.primary:disabled{opacity:.4}
-.meter{display:flex;gap:2px;margin:8px 0}.meter i{flex:1;height:14px;border:1px solid var(--ink)}.meter i.f{background:var(--ink)}
-.note{background:var(--paper2);border-left:3px solid var(--ink);padding:10px 12px;margin-top:10px;font-size:14px}
-.full{width:100%;margin-top:8px}
-</style>
-<main id="view"></main>
-<style>
-nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);background:var(--paper2);padding:4px 4px calc(env(safe-area-inset-bottom) + 4px)}
-nav button{border:0;font-size:11px;min-height:52px}
-nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
-</style>
-<nav id="nav"></nav>
-<script>// Логика учёта без интерфейса: работает и в окне, и в тестах.
+<body class="full">
+<header></header><main></main><nav></nav><dialog></dialog><dialog id="viewer"></dialog>
+<script>
+// Два языка интерфейса. Ключ словаря: русская строка из кода; чего нет в словаре, показывается как есть.
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api; else { root.I18n = api; root.T = api.T; root.LOCALE = api.locale(); }
+})(this, function (root) {
+  const UK = {
+    // разделы и периоды
+    'Обзор': 'Огляд', 'Операции': 'Операції', 'Сравнение': 'Порівняння', 'Регулярные': 'Регулярні', 'Счета': 'Рахунки', 'Цели': 'Цілі', 'Категории': 'Категорії', 'Настройки': 'Налаштування',
+    'День': 'День', 'Неделя': 'Тиждень', 'Месяц': 'Місяць', 'Год': 'Рік', 'Всё время': 'Увесь час', 'Период': 'Період', 'Ещё': 'Ще', 'Закрыть': 'Закрити', 'Новая операция': 'Нова операція',
+    // формы
+    'Корректировка': 'Коригування', 'Корректировка баланса': 'Коригування балансу', 'Сколько списать': 'Скільки списати', 'Сколько зачислить (если валюта другая)': 'Скільки зарахувати (якщо інша валюта)',
+    'Комментарий': 'Коментар', 'Перевод': 'Переказ', 'Удалить перевод?': 'Видалити переказ?', 'Удалить': 'Видалити', ' (вне итога)': ' (поза підсумком)', 'Значок: {0}': 'Значок: {0}',
+    'Отмена': 'Скасувати', 'Сохранить': 'Зберегти', 'Расход': 'Витрата', 'Доход': 'Дохід', 'Расходы': 'Витрати', 'Доходы': 'Доходи', 'Сумма': 'Сума', 'Валюта': 'Валюта',
+    'Теги через запятую': 'Теги через кому', 'Чек прикреплён': 'Чек додано', 'Заменить фото чека': 'Замінити фото чека', 'Фото чека': 'Фото чека', 'Изменить': 'Змінити', 'Открыть': 'Відкрити',
+    'Удалить эту операцию?': 'Видалити цю операцію?', '[чек]': '[чек]', 'Здесь пока нет операций.': 'Тут поки немає операцій.', 'Показаны {0} из {1}. Сузьте период или поиск.': 'Показано {0} з {1}. Звузьте період або пошук.',
+    // диаграммы
+    'Всего': 'Усього', 'Доля': 'Частка', 'Операций': 'Операцій', 'Средняя': 'Середня', 'Самая крупная': 'Найбільша', 'Итог': 'Підсумок', 'Потрачено от дохода': 'Витрачено від доходу', 'нет дохода': 'немає доходу',
+    'К прошлому месяцу': 'До минулого місяця', '% расходов': '% витрат', 'нет данных': 'немає даних',
+    // цели
+    'На что копим': 'На що збираємо', 'Нужная сумма': 'Потрібна сума', 'Откладываю вручную': 'Відкладаю вручну', 'Считать по счёту: {0}': 'Рахувати за рахунком: {0}', 'Уже отложено (если вручную)': 'Уже відкладено (якщо вручну)',
+    'Цель': 'Ціль', 'Новая цель': 'Нова ціль', 'Удалить цель?': 'Видалити ціль?', 'Накоплено': 'Зібрано', 'Нужно': 'Потрібно', 'не указано': 'не вказано', 'Осталось': 'Залишилось', 'Готово': 'Готово',
+    'Указать сумму': 'Вказати суму', '{0} из {1}': '{0} з {1}', 'Сумма ещё не указана': 'Суму ще не вказано', '+ Цель': '+ Ціль', 'Покупка автомобиля': 'Купівля автомобіля',
+    // обзор и список
+    'всего на счетах': 'усього на рахунках', 'Баланс за период': 'Баланс за період', 'Нет курса для {0}: эти операции не вошли в суммы. Обновите курсы в настройках.': 'Немає курсу для {0}: ці операції не увійшли в суми. Оновіть курси в налаштуваннях.',
+    'По категориям': 'За категоріями', 'Всего расходов': 'Усього витрат', 'Всего доходов': 'Усього доходів', 'Операции по дням': 'Операції по днях',
+    'Поиск': 'Пошук', 'Все типы': 'Усі типи', 'Все категории': 'Усі категорії', ' (доход)': ' (дохід)', 'Все счета': 'Усі рахунки', 'По дате': 'За датою', 'По сумме': 'За сумою',
+    'Доходы и расходы за 12 месяцев': 'Доходи й витрати за 12 місяців', 'Расходы: месяц против месяца': 'Витрати: місяць проти місяця', 'против': 'проти', 'Категория': 'Категорія', 'Разница': 'Різниця', 'Итого': 'Разом',
+    // регулярные, переводы, категории
+    'Название': 'Назва', 'Сумма, {0}': 'Сума, {0}', 'Каждый день': 'Щодня', 'Каждую неделю': 'Щотижня', 'Каждый месяц': 'Щомісяця', 'Каждый год': 'Щороку', 'Регулярный платёж': 'Регулярний платіж', '+ Регулярный платёж': '+ Регулярний платіж',
+    'Записать': 'Записати', 'Пропустить': 'Пропустити', '+ Перевод между счетами': '+ Переказ між рахунками', 'Переводы': 'Перекази', 'Сменить значок': 'Змінити значок', 'Есть операции, удалить нельзя': 'Є операції, видалити не можна',
+    'Здесь есть операции. Сначала перенесите их.': 'Тут є операції. Спочатку перенесіть їх.', 'Новое название': 'Нова назва',
+    // настройки
+    'Новый пароль (пусто: убрать)': 'Новий пароль (порожньо: прибрати)', 'Новый пароль': 'Новий пароль', 'Перенос данных': 'Перенесення даних', 'Загрузить копию с телефона / Excel / CSV': 'Завантажити копію з телефона / Excel / CSV',
+    'Выгрузить всё в CSV': 'Вивантажити все в CSV', 'Считать корректировки баланса в доходах и расходах': 'Враховувати коригування балансу в доходах і витратах', 'Обновить курсы НБУ': 'Оновити курси НБУ', 'курсы ещё не загружены': 'курси ще не завантажені',
+    'Курс НБУ обновляется сам: при запуске и раз в час.': 'Курс НБУ оновлюється сам: під час запуску та раз на годину.', ' Ещё он приходит с ноутбука при синхронизации.': ' Також він приходить з ноутбука під час синхронізації.',
+    'Пароль': 'Пароль', 'Пароль установлен. Он закрывает вход, но не шифрует данные в памяти телефона.': 'Пароль встановлено. Він закриває вхід, але не шифрує дані в пам’яті телефона.',
+    'Пароль установлен. Он закрывает вход, но не шифрует файл на диске.': 'Пароль встановлено. Він закриває вхід, але не шифрує файл на диску.', 'Пароль убран.': 'Пароль прибрано.', 'Применить': 'Застосувати',
+    'Виджет на экране iPhone для такого приложения сделать нельзя.': 'Віджет на екрані iPhone для такого застосунку зробити не можна.', 'Виджет при включении ноутбука': 'Віджет під час увімкнення ноутбука',
+    'Ярлык создан.': 'Ярлик створено.', 'Не получилось создать ярлык.': 'Не вдалося створити ярлик.', 'Ярлык на рабочем столе': 'Ярлик на робочому столі',
+    // импорт
+    'Не удалось прочитать файл: {0}': 'Не вдалося прочитати файл: {0}', 'Проверьте перед загрузкой': 'Перевірте перед завантаженням', 'Новых операций: {0}': 'Нових операцій: {0}', ' (с {0} по {1})': ' (з {0} по {1})',
+    'Уже были: {0}. Не разобрано строк: {1}.': 'Уже були: {0}. Не розібрано рядків: {1}.', 'Переводов: {0}': 'Переказів: {0}', 'Изменено: {0}, удалено: {1}': 'Змінено: {0}, видалено: {1}',
+    'Остатки не совпадают с телефоном: {0}': 'Залишки не збігаються з телефоном: {0}', 'Новые категории: {0}': 'Нові категорії: {0}', 'Не распознаны листы: {0}': 'Не розпізнано аркуші: {0}',
+    'Не получилось получить курсы. Проверьте интернет.': 'Не вдалося отримати курси. Перевірте інтернет.', 'Остаток': 'Залишок', '⇄ Синхронизировать': '⇄ Синхронізувати', '+ Операция': '+ Операція',
+    // синхронизация
+    'Обмен…': 'Обмін…', 'Логин GitHub': 'Логін GitHub', 'Репозиторий': 'Репозиторій', 'Токен GitHub': 'Токен GitHub', 'Пароль шифрования (от 8 знаков)': 'Пароль шифрування (від 8 знаків)',
+    'Заполните логин, токен и пароль не короче 8 знаков': 'Заповніть логін, токен і пароль не коротший за 8 знаків', 'Синхронизация с ноутбуком': 'Синхронізація з ноутбуком', 'Синхронизация с телефоном': 'Синхронізація з телефоном',
+    'На телефоне уже есть записи: {0}. Что с ними сделать?': 'На телефоні вже є записи: {0}. Що з ними зробити?', 'Это пробные: взять только данные ноутбука': 'Це пробні: взяти лише дані ноутбука', 'Настоящие: добавить их к данным ноутбука': 'Справжні: додати їх до даних ноутбука',
+    'последний обмен {0}': 'останній обмін {0}', 'Заменить настройки': 'Замінити налаштування', 'Подключить': 'Підключити', 'Отключено. Записи на телефоне остались.': 'Відключено. Записи на телефоні залишилися.', 'Отключить и ввести токен заново': 'Відключити й ввести токен заново',
+    'Синхронизировано': 'Синхронізовано', 'Неверный пароль шифрования': 'Неправильний пароль шифрування', 'Нет связи с GitHub': 'Немає зв’язку з GitHub',
+    'GitHub не принял токен: проверьте, что он скопирован целиком и не просрочен': 'GitHub не прийняв токен: перевірте, що його скопійовано повністю і він не прострочений', 'У токена нет права записи: нужно Contents → Read and write': 'У токена немає права запису: потрібно Contents → Read and write',
+    'GitHub ответил ошибкой {0}': 'GitHub відповів помилкою {0}', 'Токен не видит репозиторий {0}: выберите его при создании токена': 'Токен не бачить репозиторій {0}: виберіть його під час створення токена',
+    'Сначала нажмите «Синхронизировать» на ноутбуке': 'Спочатку натисніть «Синхронізувати» на ноутбуці', 'Репозиторий {0} не найден или токен его не видит': 'Репозиторій {0} не знайдено або токен його не бачить', 'Не получилось записать, попробуйте ещё раз': 'Не вдалося записати, спробуйте ще раз',
+    'Сначала введите пароль приложения': 'Спочатку введіть пароль застосунку', 'Сначала введите пароль программы': 'Спочатку введіть пароль програми', 'Сначала подключите синхронизацию в настройках': 'Спочатку підключіть синхронізацію в налаштуваннях',
+    'Windows не даёт зашифровать токен, настройки не сохранены': 'Windows не дає зашифрувати токен, налаштування не збережені', 'Это превью: обмен с ноутбуком здесь отключён.': 'Це прев’ю: обмін з ноутбуком тут вимкнено.',
+    // виджет, замок, обрыв связи
+    '■ ОТКРЫТЬ': '■ ВІДКРИТИ', 'пароль': 'пароль', 'СЕГОДНЯ': 'СЬОГОДНІ', 'ДОХОД ЗА МЕСЯЦ': 'ДОХІД МІС.', 'РАСХОД ЗА МЕСЯЦ': 'ВИТРАТИ МІС.', 'РАСХОД СЕГОДНЯ': 'ЗА СЬОГОДНІ', 'ИТОГ МЕСЯЦА': 'ПІДСУМОК',
+    '■ БЫСТРАЯ ЗАПИСЬ': '■ ШВИДКИЙ ЗАПИС', 'Добавить': 'Додати', '■ НЕДЕЛЯ // НАЖМИ НА ДЕНЬ': '■ ТИЖДЕНЬ // НАТИСНИ НА ДЕНЬ', '▲ ЖДУТ ПЛАТЕЖИ: {0}': '▲ ЧЕКАЮТЬ ПЛАТЕЖІ: {0}', ' // ЕЩЁ {0}': ' // ЩЕ {0}',
+    'операций нет': 'операцій немає', 'Операций нет': 'Операцій немає', 'укажите сумму': 'вкажіть суму', 'Неверный пароль': 'Неправильний пароль',
+    'НЕТ ИНТЕРНЕТА // ДАННЫЕ СКРЫТЫ': 'НЕМАЄ ІНТЕРНЕТУ // ДАНІ ПРИХОВАНІ', '■ РАБОТАТЬ БЕЗ СЕТИ': '■ ПРАЦЮВАТИ БЕЗ МЕРЕЖІ', 'связь была: {0}': 'зв’язок був: {0}',
+    // телефон
+    '⇄ Синхр.': '⇄ Синхр.', 'Подробности': 'Подробиці', 'Полная форма: теги, чек, валюта': 'Повна форма: теги, чек, валюта', 'Дата': 'Дата', 'ПРЕВЬЮ // ДАННЫЕ ВЫДУМАНЫ': 'ПРЕВ’Ю // ДАНІ ВИГАДАНІ',
+    'Память приложения заполнена: изменения не сохранены.': 'Пам’ять застосунку заповнена: зміни не збережені.', 'не загрузилась часть приложения, проверьте интернет': 'не завантажилася частина застосунку, перевірте інтернет',
+    'это не резервная копия Money manager': 'це не резервна копія Money manager', 'база слишком большая': 'база завелика', 'в архиве нет базы MyFinance.db': 'в архіві немає бази MyFinance.db', 'в превью загрузка файлов отключена, в приложении она работает': 'у прев’ю завантаження файлів вимкнено, у застосунку воно працює',
+    'Не получилось сохранить фото.': 'Не вдалося зберегти фото.', 'Это фото сделано на другом устройстве: фото чеков не синхронизируются.': 'Це фото зроблене на іншому пристрої: фото чеків не синхронізуються.', 'Чек': 'Чек',
+    // Windows
+    'Открыть программу': 'Відкрити програму', 'Показать виджет': 'Показати віджет', 'Виджет поверх всех окон': 'Віджет поверх усіх вікон', 'Выход': 'Вихід', 'Прозрачность фона': 'Прозорість фону', 'Полностью прозрачный': 'Повністю прозорий', 'Лёгкое стекло': 'Легке скло', 'Плотное стекло': 'Щільне скло', 'Без прозрачности': 'Без прозорості',
+    'Запускать вместе с Windows': 'Запускати разом з Windows', 'Поверх всех окон': 'Поверх усіх вікон', 'Показать обрыв связи (проверка)': 'Показати обрив зв’язку (перевірка)', 'Выровнять с погодой': 'Вирівняти з погодою', 'Закрыть виджет': 'Закрити віджет',
+    'Файл данных повреждён': 'Файл даних пошкоджений', 'Он сохранён как {0}. Копии за прошлые дни лежат в папке backups.': 'Його збережено як {0}. Копії за минулі дні лежать у теці backups.', 'Не удалось подставить данные': 'Не вдалося підставити дані',
+    'Копия Money manager, Excel или CSV': 'Копія Money manager, Excel або CSV', 'Фото': 'Фото', 'CSV для Excel': 'CSV для Excel', 'Учёт расходов и доходов': 'Облік витрат і доходів',
+    // данные по умолчанию и выгрузка
+    'Продукты': 'Продукти', 'Кафе': 'Кафе', 'Транспорт': 'Транспорт', 'Жильё': 'Житло', 'Коммуналка': 'Комуналка', 'Здоровье': 'Здоровʼя', 'Одежда': 'Одяг', 'Развлечения': 'Розваги', 'Подарки': 'Подарунки', 'Другое': 'Інше', 'Зарплата': 'Зарплата', 'Подработка': 'Підробіток',
+    'Наличные': 'Готівка', 'Карта': 'Картка', 'Доллары': 'Долари', 'Дом': 'Дім', 'Интернет': 'Інтернет', 'на неделю': 'на тиждень', 'коммуналка': 'комуналка', 'кино': 'кіно', 'аптека': 'аптека', 'Без категории': 'Без категорії', 'Тип': 'Тип', 'Счёт': 'Рахунок', 'Теги': 'Теги',
+    // названия значков
+    'Хлеб': 'Хліб', 'Фрукты': 'Фрукти', 'Овощи': 'Овочі', 'Мясо': 'М’ясо', 'Рыба': 'Риба', 'Молочное': 'Молочне', 'Яйца': 'Яйця', 'Сладости': 'Солодощі', 'Выпечка': 'Випічка', 'Мороженое': 'Морозиво', 'Вода': 'Вода', 'Бар': 'Бар', 'Пиво': 'Пиво', 'Ресторан': 'Ресторан', 'Фастфуд': 'Фастфуд', 'Пицца': 'Піца', 'Доставка': 'Доставка', 'Обед': 'Обід',
+    'Аренда': 'Оренда', 'Свет': 'Світло', 'Газ': 'Газ', 'Водоснабжение': 'Водопостачання', 'Отопление': 'Опалення', 'Вывоз мусора': 'Вивіз сміття', 'Связь': 'Зв’язок', 'Телевидение': 'Телебачення', 'Ремонт': 'Ремонт', 'Инструменты': 'Інструменти', 'Стройматериалы': 'Будматеріали', 'Мебель': 'Меблі', 'Техника для дома': 'Техніка для дому', 'Бытовая химия': 'Побутова хімія', 'Текстиль': 'Текстиль', 'Растения': 'Рослини', 'Ключи и замки': 'Ключі та замки',
+    'Автомобиль': 'Автомобіль', 'Топливо': 'Пальне', 'Такси': 'Таксі', 'Поезд': 'Потяг', 'Авиабилеты': 'Авіаквитки', 'Велосипед': 'Велосипед', 'Самокат': 'Самокат', 'Парковка': 'Паркування', 'Автосервис': 'Автосервіс', 'Билеты': 'Квитки', 'Паром и вода': 'Пором і вода',
+    'Лекарства': 'Ліки', 'Стоматолог': 'Стоматолог', 'Врач': 'Лікар', 'Оптика': 'Оптика', 'Спорт': 'Спорт', 'Игры с мячом': 'Ігри з м’ячем', 'Красота': 'Краса', 'Косметика': 'Косметика', 'Гигиена': 'Гігієна', 'Обувь': 'Взуття', 'Покупки': 'Покупки', 'Аксессуары': 'Аксесуари', 'Украшения': 'Прикраси',
+    'Праздник': 'Свято', 'Донат и благотворительность': 'Донат і благодійність', 'Семья': 'Сім’я', 'Дети': 'Діти', 'Игрушки': 'Іграшки', 'Животные': 'Тварини', 'Образование': 'Освіта', 'Курсы': 'Курси', 'Канцелярия': 'Канцелярія', 'Подписки на издания': 'Передплата видань', 'Игры': 'Ігри', 'Музыка': 'Музика', 'Кино': 'Кіно', 'Театр и концерты': 'Театр і концерти', 'Хобби': 'Хобі', 'Досуг': 'Дозвілля', 'Путешествия': 'Подорожі', 'Отель': 'Готель', 'Отдых на море': 'Відпочинок на морі', 'Природа': 'Природа',
+    'Компьютер': 'Комп’ютер', 'Гаджеты': 'Гаджети', 'Сервисы и подписки': 'Сервіси та підписки', 'Кошелёк': 'Гаманець', 'Накопления': 'Заощадження', 'Проценты и комиссии': 'Відсотки та комісії', 'Банк и рассрочка': 'Банк і розстрочка', 'Кредит': 'Кредит', 'Инвестиции': 'Інвестиції', 'Налоги': 'Податки', 'Страховка': 'Страхування', 'Космос и разное': 'Космос і різне', 'Важное': 'Важливе'
+  };
+  let lang = 'uk';
+  try { lang = (root.api && root.api.lang) || localStorage.getItem('ledger-lang') || 'uk'; } catch {}
+  const T = (s, ...args) => String((lang === 'uk' && UK[s]) || s).replace(/\{(\d)\}/g, (m, i) => args[i]);
+  return { T, UK, get: () => lang, set: v => { lang = v === 'ru' ? 'ru' : 'uk'; }, locale: () => lang === 'uk' ? 'uk-UA' : 'ru-RU' };
+});
+
+</script>
+<script>
+// Логика учёта без интерфейса: работает и в окне, и в тестах.
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Core = api;
 })(this, function () {
+  const T = (s, ...a) => typeof globalThis.T === 'function' ? globalThis.T(s, ...a) : s.replace(/\{(\d)\}/g, (m, i) => a[i]);
   const pad = n => String(n).padStart(2, '0');
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const fromISO = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -70,9 +278,9 @@ nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
     return {
       version: 1,
       settings: { base: 'UAH', rates: {}, ratesDate: null },
-      categories: ['Продукты', 'Кафе', 'Транспорт', 'Жильё', 'Коммуналка', 'Здоровье', 'Одежда', 'Развлечения', 'Подарки', 'Другое']
-        .map((n, i) => c(n, 'expense', i)).concat(['Зарплата', 'Подработка', 'Подарки', 'Другое'].map((n, i) => c(n, 'income', i + 2))),
-      accounts: [{ id: 'cash', name: 'Наличные' }, { id: 'card', name: 'Карта' }],
+      categories: [T('Продукты'), T('Кафе'), T('Транспорт'), T('Жильё'), T('Коммуналка'), T('Здоровье'), T('Одежда'), T('Развлечения'), T('Подарки'), T('Другое')]
+        .map((n, i) => c(n, 'expense', i)).concat([T('Зарплата'), T('Подработка'), T('Подарки'), T('Другое')].map((n, i) => c(n, 'income', i + 2))),
+      accounts: [{ id: 'cash', name: T('Наличные') }, { id: 'card', name: T('Карта') }],
       transactions: [],
       transfers: [],
       recurring: [],
@@ -172,7 +380,7 @@ nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
     }
     const total = [...sum.values()].reduce((a, b) => a + b, 0);
     return [...sum].map(([id, value]) => {
-      const c = data.categories.find(x => x.id === id) || { name: 'Без категории', color: '#888' };
+      const c = data.categories.find(x => x.id === id) || { name: T('Без категории'), color: '#888' };
       return { id, name: c.name, color: c.color, value, share: total ? value / total : 0 };
     }).sort((a, b) => b.value - a.value);
   }
@@ -293,7 +501,7 @@ nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
           const t = text('type');
           type = isIncome(t) ? 'income' : isExpense(t) ? 'expense' : raw < 0 ? 'expense' : isIncome(sheet) ? 'income' : isExpense(sheet) ? 'expense' : null;
         }
-        const name = text('category') || 'Другое';
+        const name = text('category') || T('Другое');
         const same = data.categories.filter(c => c.name.toLowerCase() === name.toLowerCase());
         if (!type) type = same.length === 1 ? same[0].type : 'expense';
         const currency = normCurrency(text('currency')) || data.settings.base;
@@ -329,16 +537,271 @@ nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
   function toCSV(data) {
     const q = v => { let s = String(v ?? ''); if (/^[=+\-@\t]/.test(s) && isNaN(Number(s))) s = "'" + s; return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const name = (list, id) => (list.find(x => x.id === id) || {}).name || '';
-    return '\uFEFF' + [['Дата', 'Тип', 'Сумма', 'Валюта', 'Категория', 'Счёт', 'Комментарий', 'Теги']]
+    return '\uFEFF' + [[T('Дата'), T('Тип'), T('Сумма'), T('Валюта'), T('Категория'), T('Счёт'), T('Комментарий'), T('Теги')]]
       .concat(data.transactions.slice().sort((a, b) => a.date.localeCompare(b.date)).map(t =>
-        [t.date, t.type === 'income' ? 'Доход' : 'Расход', t.amount, t.currency, name(data.categories, t.categoryId), name(data.accounts, t.accountId), t.note, (t.tags || []).join(', ')]))
+        [t.date, t.type === 'income' ? T('Доход') : T('Расход'), t.amount, t.currency, name(data.categories, t.categoryId), name(data.accounts, t.accountId), t.note, (t.tags || []).join(', ')]))
       .map(r => r.map(q).join(';')).join('\r\n');
   }
 
   return { iso, fromISO, uid, PALETTE, emptyData, range, shift, convert, valueOf, balances, worth, progress, filter, totals, byCategory, monthly, nextDate, due, parseAmount, parseDate, parseCSV, detectColumns, importSheets, normCurrency, toCSV };
 });
+
 </script>
-<script>// Собственный набор значков: квадратные концы, прямые линии, чернильный цвет.
+<script>
+// Синхронизация по кнопке: зашифрованный файл в закрытом репозитории GitHub + слияние трёх версий.
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.Sync = api;
+})(this, function () {
+  const T = (s, ...a) => typeof globalThis.T === 'function' ? globalThis.T(s, ...a) : s.replace(/\{(\d)\}/g, (m, i) => a[i]);
+  const LISTS = ['categories', 'accounts', 'transactions', 'transfers', 'recurring', 'goals'];
+  const FILE = 'ledger.enc';
+  const norm = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).filter(n => n !== 'm').sort().map(n => [n, x[n]])) : x);
+  const same = (a, b) => a === b || (a !== undefined && b !== undefined && norm(a) === norm(b));
+  const byId = list => new Map((list || []).map(x => [x.id, x]));
+  const shared = d => { const o = { version: 1, settings: d.settings, gone: d.gone || [] }; for (const k of LISTS) o[k] = d[k] || []; return o; };
+
+  // помечаем временем то, что изменилось с прошлого сохранения
+  function stamp(prev, next, now = Date.now()) {
+    for (const k of LISTS) {
+      const old = byId(prev && prev[k]);
+      for (const x of next[k] || []) { const o = old.get(x.id); if (o && same(o, x)) { if (o.m) x.m = o.m; } else x.m = now; }
+    }
+    return next;
+  }
+
+  // base: что было после прошлого обмена; изменённое на одной стороне побеждает, на обеих: более позднее
+  function mergeList(base, local, remote) {
+    const b = byId(base), l = byId(local), r = byId(remote), out = [];
+    for (const id of new Set([...l.keys(), ...r.keys()])) {
+      const x = l.get(id), y = r.get(id), o = b.get(id);
+      let keep;
+      if (same(x, y)) keep = x;
+      else if (same(x, o)) keep = y;
+      else if (same(y, o)) keep = x;
+      else if (!x || !y) keep = x || y;   // правка важнее удаления: ничего не теряем
+      else keep = (x.m || 0) >= (y.m || 0) ? x : y;
+      if (keep) out.push(keep);
+    }
+    return out;
+  }
+  function merge(base, local, remote) {
+    const out = { ...local };
+    for (const k of LISTS) out[k] = mergeList(base && base[k], local[k], remote[k]);
+    const settings = base && !same(local.settings, base.settings) ? local.settings : remote.settings;
+    const fresh = (local.settings.ratesDate || '') >= (remote.settings.ratesDate || '') ? local.settings : remote.settings;
+    out.settings = { ...settings, rates: fresh.rates, ratesDate: fresh.ratesDate };
+    out.gone = [...new Set([...(local.gone || []), ...(remote.gone || [])])];
+    return out;
+  }
+
+  // ---- шифрование: gzip, затем AES-GCM с ключом из пароля ----
+  const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
+  const pipe = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  async function key(password, salt) {
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function seal(data, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const plain = await pipe(new TextEncoder().encode(JSON.stringify(shared(data))), new CompressionStream('gzip'));
+    const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(password, salt), plain));
+    return JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), data: b64(cipher) });
+  }
+  async function open(text, password) {
+    const box = JSON.parse(text);
+    let plain;
+    try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, await key(password, unb64(box.salt)), unb64(box.data))); }
+    catch { throw new Error(T('Неверный пароль шифрования')); }
+    return JSON.parse(new TextDecoder().decode(await pipe(plain, new DecompressionStream('gzip'))));
+  }
+
+  // ---- GitHub ----
+  async function call(cfg, fetcher, method, body) {
+    let res;
+    try {
+      res = await fetcher(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${FILE}`, { method, cache: 'no-store', body: body && JSON.stringify(body), headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+    } catch { throw new Error(T('Нет связи с GitHub')); }
+    if (res.status === 401) throw new Error(T('GitHub не принял токен: проверьте, что он скопирован целиком и не просрочен'));
+    if (res.status === 403) throw new Error(T('У токена нет права записи: нужно Contents → Read and write'));
+    return res;
+  }
+  async function download(cfg, fetcher) {
+    const res = await call(cfg, fetcher, 'GET');
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(T('GitHub ответил ошибкой {0}', res.status));
+    const j = await res.json();
+    return { sha: j.sha, text: new TextDecoder().decode(unb64(j.content)) };
+  }
+
+  // getLocal/apply синхронны, чтобы правки во время обмена не потерялись.
+  // canCreate: только ноутбук создаёт файл в первый раз. adopt: первый обмен телефона.
+  async function run({ cfg, fetcher, getLocal, base, apply, canCreate, adopt }) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const file = await download(cfg, fetcher);
+      if (!file && !canCreate) {
+        const check = await fetcher(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers: { Authorization: 'Bearer ' + cfg.token } });
+        if (!check.ok) throw new Error(T('Токен не видит репозиторий {0}: выберите его при создании токена', cfg.repo));
+        throw new Error(T('Сначала нажмите «Синхронизировать» на ноутбуке'));
+      }
+      const remote = file && await open(file.text, cfg.password);
+      const local = getLocal();
+      const result = !remote ? local : adopt ? adopt(local, remote) : merge(base, local, remote);
+      apply(result);
+      const snapshot = JSON.parse(JSON.stringify(shared(result)));
+      if (remote && norm(snapshot) === norm(shared(remote))) return snapshot;   // отправлять нечего
+      const text = await seal(snapshot, cfg.password);
+      const res = await call(cfg, fetcher, 'PUT', { message: 'sync', content: b64(new TextEncoder().encode(text)), ...(file ? { sha: file.sha } : {}) });
+      if (res.ok) return snapshot;
+      if (res.status === 404) throw new Error(T('Репозиторий {0} не найден или токен его не видит', cfg.repo));
+      if (res.status !== 409 && res.status !== 422) throw new Error(T('GitHub ответил ошибкой {0}', res.status));
+      base = base || null; adopt = null;   // кто-то записал раньше нас: перечитываем
+    }
+    throw new Error(T('Не получилось записать, попробуйте ещё раз'));
+  }
+  return { LISTS, stamp, merge, mergeList, seal, open, run, shared, same };
+});
+
+</script>
+<script>
+// Чтение резервной копии Money manager (.mmbackup): zip с базой SQLite внутри.
+// В программе для ПК читает файл сам; в телефонной версии использует только extract и merge.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./core.js'), require); else root.MM = factory(root.Core);
+})(this, function (Core, load) {
+
+const T = (s, ...a) => typeof globalThis.T === 'function' ? globalThis.T(s, ...a) : s.replace(/\{(\d)\}/g, (m, i) => a[i]);
+
+function unzipEntry(buf, wanted) {
+  let end = buf.length - 22;
+  while (end >= 0 && buf.readUInt32LE(end) !== 0x06054b50) end--;
+  if (end < 0) throw new Error(T('это не резервная копия Money manager'));
+  const count = buf.readUInt16LE(end + 10), size = buf.readUInt32LE(end + 12), offset = buf.readUInt32LE(end + 16);
+  const shift = end - size - offset; // перед архивом могут стоять лишние байты
+  let p = offset + shift;
+  for (let i = 0; i < count; i++) {
+    const method = buf.readUInt16LE(p + 10), packed = buf.readUInt32LE(p + 20), full = buf.readUInt32LE(p + 24);
+    const n = buf.readUInt16LE(p + 28), skip = n + buf.readUInt16LE(p + 30) + buf.readUInt16LE(p + 32);
+    if (buf.toString('utf8', p + 46, p + 46 + n) === wanted) {
+      if (full > 200e6) throw new Error(T('база слишком большая'));
+      const local = buf.readUInt32LE(p + 42) + shift;
+      const start = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+      const body = buf.subarray(start, start + packed);
+      return method === 0 ? body : load('zlib').inflateRawSync(body, { maxOutputLength: 200e6 });
+    }
+    p += 46 + skip;
+  }
+  throw new Error(T('в архиве нет базы MyFinance.db'));
+}
+
+const NAMES = {
+  DefaultEducation: 'Освіта', DefaultFamily: 'Сімʼя', DefaultSport: 'Спорт', DefaultLeisure: 'Дозвілля', DefaultCafe: 'Кафе',
+  DefaultHealth: 'Здоровʼя', DefaultSalary: 'Зарплата', other_income: 'Інші доходи', other_expense: 'Інше', DefaultHome: 'Дім',
+  DefaultPresent: 'Подарунки', DefaultTransport: 'Транспорт', DefaultPercents: 'Відсотки', DefaultPresents: 'Подарунки', DefaultProducts: 'Продукти'
+};
+
+// all(sql) возвращает строки запроса: берём только финансовые таблицы, профиль и данные синхронизации не читаются
+function extract(all) {
+  return {    tx: all('select uid,modified,type,amountInDefaultCurrency d,amountInAccountCurrency a,accountCurrencyCode cur,date,comment,isRemoved from "transaction"'),
+    transfers: all('select uid,modified,fromAmount,toAmount,date,comment,isRemoved from transfer'),
+    accounts: all('select uid,title,currencyCode,ignoreInBalance,isRemoved,isArchived from account order by position'),
+    balances: all('select uid,value from account_balance'),
+    categories: all('select uid,title,type,color,isRemoved from category order by position'),
+    tags: all('select uid,name from tag'),
+    links: all('select entityType e,entityUid id,otherType o,otherUid other from sync_link where isRemoved=0'),
+    reminders: all("select uid,title,period,transactionType,startDate,endDate,amount from reminding where remindingType='regularPayments' and enabled=1 and isRemoved=0"),
+    rates: all('select fromCurrencyCode f,toCurrencyCode t,value from rates'),
+    base: (all("select value from syncable_settings where uid='defaultCurrencyCode'")[0] || {}).value || 'UAH'
+  };
+}
+
+function read(file) {
+  const fs = load('fs'), os = load('os'), path = load('path');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-'));
+  try {
+    const dbFile = path.join(tmp, 'db.sqlite');
+    fs.writeFileSync(dbFile, unzipEntry(fs.readFileSync(file), 'MyFinance.db'));
+    const { DatabaseSync } = load('node:sqlite');
+    const db = new DatabaseSync(dbFile, { readOnly: true });
+    const out = extract(sql => db.prepare(sql).all());
+    db.close();
+    return out;
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+// Повторная загрузка: новое добавляется, изменённое на телефоне обновляется, удалённое там удаляется.
+function merge(source, mm, today) {
+  const data = JSON.parse(JSON.stringify(source));
+  data.transfers ||= []; data.gone ||= [];
+  const id = uid => 'mm:' + uid;
+  const link = new Map(mm.links.map(l => [l.e + '|' + l.id + '|' + l.o, l.other]));
+  const of = (e, uid, o) => link.get(e + '|' + uid + '|' + o);
+  const report = { added: 0, updated: 0, removed: 0, duplicates: 0, bad: 0, sheets: [], from: null, to: null, newCategories: [], transfers: 0, mismatched: [] };
+  if (!data.transactions.length && !data.transfers.length) { data.accounts = []; data.categories = []; data.recurring = []; data.settings.base = mm.base; }
+  for (const [f, t, v] of mm.rates.map(r => [r.f, r.t, r.value])) if (f === 'UAH' && v > 0) data.settings.rates[t] = 1 / v;
+
+  const alive = new Set([...mm.tx, ...mm.transfers].filter(x => !x.isRemoved).map(x => x.uid));
+  const used = new Set(mm.links.filter(l => alive.has(l.id)).map(l => l.other));
+  const put = (list, item) => { const i = list.findIndex(x => x.id === item.id); if (i < 0) list.push(item); else list[i] = { ...list[i], ...item }; return i < 0; };
+  for (const a of mm.accounts) if (!a.isRemoved || used.has(a.uid))
+    put(data.accounts, { id: id(a.uid), name: a.title, currency: a.currencyCode, hidden: !!a.ignoreInBalance, archived: !!(a.isRemoved || a.isArchived) });
+  for (const c of mm.categories) if (!c.isRemoved || used.has(c.uid)) {
+    const name = c.title || NAMES[c.uid] || c.uid;
+    if (put(data.categories, { id: id(c.uid), name, type: c.type === 'Income' ? 'income' : 'expense', color: '#' + (c.color >>> 0 & 0xffffff).toString(16).padStart(6, '0') })) report.newCategories.push(name);
+  }
+  const tagName = new Map(mm.tags.map(t => [t.uid, t.name]));
+
+  function sync(list, row, build, count) {
+    const key = id(row.uid), i = list.findIndex(x => x.id === key);
+    if (row.isRemoved) { if (i >= 0) { list.splice(i, 1); report.removed++; } return; }
+    if (data.gone.includes(key)) return;
+    if (i >= 0 && list[i].src === row.modified) { report.duplicates++; return; }
+    const item = { id: key, src: row.modified, ...build() };
+    if (i < 0) { list.push(item); report[count]++; } else { list[i] = { ...list[i], ...item }; report.updated++; }
+    if (!report.from || item.date < report.from) report.from = item.date;
+    if (!report.to || item.date > report.to) report.to = item.date;
+  }
+  for (const r of mm.tx) sync(data.transactions, r, () => {
+    const cat = of('Transaction', r.uid, 'Category'), tag = of('Transaction', r.uid, 'Tag');
+    return {
+      date: r.date, type: r.type === 'Income' ? 'income' : 'expense', amount: r.a / 100, currency: r.cur,
+      uah: mm.base === 'UAH' && r.d !== null ? r.d / 100 : undefined,
+      categoryId: cat ? id(cat) : '', accountId: id(of('Transaction', r.uid, 'Account')), adjust: !cat,
+      note: r.comment || '', tags: tag && tagName.has(tag) ? [tagName.get(tag)] : []
+    };
+  }, 'added');
+  for (const r of mm.transfers) sync(data.transfers, r, () => ({
+    date: r.date, from: id(of('Transfer', r.uid, 'FromAccount')), to: id(of('Transfer', r.uid, 'ToAccount')),
+    amount: r.fromAmount / 100, toAmount: (r.toAmount ?? r.fromAmount) / 100, note: r.comment || ''
+  }), 'transfers');
+
+  const periods = { Day: 'day', Week: 'week', Month: 'month', Year: 'year' };
+  for (const r of mm.reminders) {
+    if (data.recurring.some(x => x.id === id(r.uid)) || !periods[r.period] || !r.amount) continue;
+    const day = Core.fromISO(r.startDate).getDate(), every = periods[r.period];
+    let next = r.startDate;
+    while (next < today) next = Core.nextDate(next, every, day);
+    if (r.endDate && next > r.endDate) continue;
+    const cat = of('Reminding', r.uid, 'Category'), accId = id(of('Reminding', r.uid, 'Account'));
+    const acc = data.accounts.find(a => a.id === accId) || data.accounts[0];
+    data.recurring.push({ id: id(r.uid), name: r.title, type: r.transactionType === 'Income' ? 'income' : 'expense', amount: r.amount / 100, currency: acc.currency, categoryId: cat ? id(cat) : '', accountId: acc.id, every, next, day, end: r.endDate || undefined });
+  }
+
+  const mine = Core.balances(data);
+  for (const b of mm.balances) {
+    const a = data.accounts.find(x => x.id === id(b.uid));
+    if (a && Math.abs((mine[a.id] || 0) - b.value / 100) > 0.005) report.mismatched.push(a.name);
+  }
+  return { data, report };
+}
+
+return { unzipEntry, read, extract, merge };
+});
+
+</script>
+<script>
+// Собственный набор значков: квадратные концы, прямые линии, чернильный цвет.
 (function () {
   const c = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
   const b = (x, y, w, h) => `M${x} ${y}h${w}v${h}h${-w}z`;
@@ -474,296 +937,783 @@ nav button.add{background:var(--ink);color:var(--paper);font-size:30px}
   const api = { list: I, guess, icon, of: (cat, size) => icon(cat.icon || guess(cat.name), null, size) };
   if (typeof module === 'object' && module.exports) module.exports = api; else window.Icons = api;
 })();
-</script>
-<script>// Синхронизация по кнопке: зашифрованный файл в закрытом репозитории GitHub + слияние трёх версий.
-(function (root, factory) {
-  const api = factory();
-  if (typeof module === 'object' && module.exports) module.exports = api; else root.Sync = api;
-})(this, function () {
-  const LISTS = ['categories', 'accounts', 'transactions', 'transfers', 'recurring', 'goals'];
-  const FILE = 'ledger.enc';
-  const norm = v => JSON.stringify(v, (k, x) => x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).filter(n => n !== 'm').sort().map(n => [n, x[n]])) : x);
-  const same = (a, b) => a === b || (a !== undefined && b !== undefined && norm(a) === norm(b));
-  const byId = list => new Map((list || []).map(x => [x.id, x]));
-  const shared = d => { const o = { version: 1, settings: d.settings, gone: d.gone || [] }; for (const k of LISTS) o[k] = d[k] || []; return o; };
 
-  // помечаем временем то, что изменилось с прошлого сохранения
-  function stamp(prev, next, now = Date.now()) {
-    for (const k of LISTS) {
-      const old = byId(prev && prev[k]);
-      for (const x of next[k] || []) { const o = old.get(x.id); if (o && same(o, x)) { if (o.m) x.m = o.m; } else x.m = now; }
-    }
-    return next;
-  }
-
-  // base: что было после прошлого обмена; изменённое на одной стороне побеждает, на обеих: более позднее
-  function mergeList(base, local, remote) {
-    const b = byId(base), l = byId(local), r = byId(remote), out = [];
-    for (const id of new Set([...l.keys(), ...r.keys()])) {
-      const x = l.get(id), y = r.get(id), o = b.get(id);
-      let keep;
-      if (same(x, y)) keep = x;
-      else if (same(x, o)) keep = y;
-      else if (same(y, o)) keep = x;
-      else if (!x || !y) keep = x || y;   // правка важнее удаления: ничего не теряем
-      else keep = (x.m || 0) >= (y.m || 0) ? x : y;
-      if (keep) out.push(keep);
-    }
-    return out;
-  }
-  function merge(base, local, remote) {
-    const out = { ...local };
-    for (const k of LISTS) out[k] = mergeList(base && base[k], local[k], remote[k]);
-    const settings = base && !same(local.settings, base.settings) ? local.settings : remote.settings;
-    const fresh = (local.settings.ratesDate || '') >= (remote.settings.ratesDate || '') ? local.settings : remote.settings;
-    out.settings = { ...settings, rates: fresh.rates, ratesDate: fresh.ratesDate };
-    out.gone = [...new Set([...(local.gone || []), ...(remote.gone || [])])];
-    return out;
-  }
-
-  // ---- шифрование: gzip, затем AES-GCM с ключом из пароля ----
-  const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
-  const unb64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
-  const pipe = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
-  async function key(password, salt) {
-    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 310000, hash: 'SHA-256' }, raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
-  }
-  async function seal(data, password) {
-    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const plain = await pipe(new TextEncoder().encode(JSON.stringify(shared(data))), new CompressionStream('gzip'));
-    const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await key(password, salt), plain));
-    return JSON.stringify({ v: 1, salt: b64(salt), iv: b64(iv), data: b64(cipher) });
-  }
-  async function open(text, password) {
-    const box = JSON.parse(text);
-    let plain;
-    try { plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, await key(password, unb64(box.salt)), unb64(box.data))); }
-    catch { throw new Error('Неверный пароль шифрования'); }
-    return JSON.parse(new TextDecoder().decode(await pipe(plain, new DecompressionStream('gzip'))));
-  }
-
-  // ---- GitHub ----
-  async function call(cfg, fetcher, method, body) {
-    let res;
-    try {
-      res = await fetcher(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${FILE}`, { method, cache: 'no-store', body: body && JSON.stringify(body), headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
-    } catch { throw new Error('Нет связи с GitHub'); }
-    if (res.status === 401) throw new Error('GitHub не принял токен: проверьте, что он скопирован целиком и не просрочен');
-    if (res.status === 403) throw new Error('У токена нет права записи: нужно Contents → Read and write');
-    return res;
-  }
-  async function download(cfg, fetcher) {
-    const res = await call(cfg, fetcher, 'GET');
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error('GitHub ответил ошибкой ' + res.status);
-    const j = await res.json();
-    return { sha: j.sha, text: new TextDecoder().decode(unb64(j.content)) };
-  }
-
-  // getLocal/apply синхронны, чтобы правки во время обмена не потерялись.
-  // canCreate: только ноутбук создаёт файл в первый раз. adopt: первый обмен телефона.
-  async function run({ cfg, fetcher, getLocal, base, apply, canCreate, adopt }) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const file = await download(cfg, fetcher);
-      if (!file && !canCreate) {
-        const check = await fetcher(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}`, { headers: { Authorization: 'Bearer ' + cfg.token } });
-        if (!check.ok) throw new Error('Токен не видит репозиторий ' + cfg.repo + ': выберите его при создании токена');
-        throw new Error('Сначала нажмите «Синхронизировать» на ноутбуке');
-      }
-      const remote = file && await open(file.text, cfg.password);
-      const local = getLocal();
-      const result = !remote ? local : adopt ? adopt(local, remote) : merge(base, local, remote);
-      apply(result);
-      const snapshot = JSON.parse(JSON.stringify(shared(result)));
-      if (remote && norm(snapshot) === norm(shared(remote))) return snapshot;   // отправлять нечего
-      const text = await seal(snapshot, cfg.password);
-      const res = await call(cfg, fetcher, 'PUT', { message: 'sync', content: b64(new TextEncoder().encode(text)), ...(file ? { sha: file.sha } : {}) });
-      if (res.ok) return snapshot;
-      if (res.status === 404) throw new Error('Репозиторий ' + cfg.repo + ' не найден или токен его не видит');
-      if (res.status !== 409 && res.status !== 422) throw new Error('GitHub ответил ошибкой ' + res.status);
-      base = base || null; adopt = null;   // кто-то записал раньше нас: перечитываем
-    }
-    throw new Error('Не получилось записать, попробуйте ещё раз');
-  }
-  return { LISTS, stamp, merge, mergeList, seal, open, run, shared, same };
-});
 </script>
 <script>
-const KEY = 'ledger-1';
 const $ = s => document.querySelector(s);
+const meter = share => h('div', { class: 'meter' }, Array.from({ length: 20 }, (_, i) => h('i', { class: i < Math.round(share * 20) ? 'on' : '' })));
 function h(tag, props, ...kids) {
-  const svg = ['svg', 'circle', 'text'].includes(tag);
-  const el = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+  const ns = ['svg', 'rect', 'circle', 'text', 'title'].includes(tag) ? 'http://www.w3.org/2000/svg' : null;
+  const el = ns ? document.createElementNS(ns, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
-    if (k.startsWith('on')) el[k] = v; else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el[k] = v; else if (k === 'style') el.style.cssText = v; else el.setAttribute(k, v === true ? '' : v);
   }
-  el.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
+  el.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false).map(x => x instanceof Node ? x : String(x)));
   return el;
 }
-const money = (v, cur) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(v) + ' ' + (!cur || cur === 'UAH' ? '₴' : cur);
-const accounts = () => D.accounts.filter(a => !a.archived);
-const curOf = id => (D.accounts.find(a => a.id === id) || {}).currency || D.settings.base;
-const today = Core.iso(new Date());
-const fmt = (s, o) => new Intl.DateTimeFormat('ru-RU', o).format(Core.fromISO(s));
-
-function demo() {
-  const d = Core.emptyData();
-  const cat = (id, name, type, color, icon) => ({ id, name, type, color, icon });
-  d.categories = [cat('food', 'Продукты', 'expense', '#6f7a54', 'basket'), cat('cafe', 'Кафе', 'expense', '#7a5c74', 'coffee'), cat('bus', 'Транспорт', 'expense', '#4f6670', 'bus'), cat('home', 'Дом', 'expense', '#a0704a', 'home'), cat('fun', 'Развлечения', 'expense', '#8c4b3f', 'game'), cat('health', 'Здоровье', 'expense', '#3f6b5c', 'health'), cat('wear', 'Одежда', 'expense', '#5f5a8a', 'shirt'), cat('other', 'Другое', 'expense', '#6d6a60', 'other'),
-    cat('pay', 'Зарплата', 'income', '#52603a', 'salary'), cat('extra', 'Подработка', 'income', '#8a7a4a', 'work'), cat('gift', 'Подарки', 'income', '#7a5c74', 'gift')];
-  d.accounts = [{ id: 'cash', name: 'Наличные' }, { id: 'card', name: 'Карта' }];
-  d.goals = [];
-  return d;
-}
-let D;
-try { D = JSON.parse(localStorage.getItem(KEY)); } catch {}
-if (!D || !D.transactions) D = demo();
-let prev = JSON.parse(JSON.stringify(D));
-const store = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch {} prev = JSON.parse(JSON.stringify(D)); };
-const save = () => { Sync.stamp(prev, D); store(); };
-
-let ui = { tab: 'home', anchor: today, filter: null, ask: null, msg: '' };
-let draft = { type: 'expense', amount: '', categoryId: 'food', accountId: 'card', note: '', date: today };
-const catOf = id => D.categories.find(c => c.id === id) || { name: 'Без категории', color: '#888' };
-const mark = (c, size) => { const s = Icons.of(c, size || 22); s.style.color = c.color; s.style.flex = 'none'; return s; };
-const go = (tab, extra) => { Object.assign(ui, { tab, ask: null, msg: '' }, extra); render(); $('#view').scrollTop = 0; };
-const inMonth = () => { const [from, to] = Core.range('month', ui.anchor); return Core.filter(D.transactions, { from, to }).sort((a, b) => b.date.localeCompare(a.date)); };
-
-function row(t) {
-  const c = catOf(t.categoryId);
-  return h('button', { class: 'row', onclick: () => { ui.ask = ui.ask === t.id ? null : t.id; render(); } }, mark(c),
-    h('span', { class: 'grow' }, c.name, t.note ? h('small', {}, t.note) : null),
-    h('span', { class: t.type }, (t.type === 'expense' ? '−' : '+') + money(t.amount, t.currency)));
-}
-const opRow = t => [row(t), ui.ask === t.id ? h('button', { class: 'full on', onclick: () => { D.transactions = D.transactions.filter(x => x !== t); ui.ask = null; save(); render(); } }, 'Удалить эту операцию') : null];
-const monthBar = () => h('div', { class: 'month' },
-  h('button', { 'aria-label': 'Прошлый месяц', onclick: () => { ui.anchor = Core.shift('month', ui.anchor, -1); render(); } }, '‹'),
-  h('span', {}, fmt(ui.anchor, { month: 'long', year: 'numeric' }).toUpperCase()),
-  h('button', { 'aria-label': 'Следующий месяц', onclick: () => { ui.anchor = Core.shift('month', ui.anchor, 1); render(); } }, '›'));
-
-function donut(parts, total) {
-  const R = 40, L = 2 * Math.PI * R; let off = 0;
-  return h('svg', { class: 'donut', viewBox: '0 0 100 100' },
-    parts.map(p => { const c = h('circle', { cx: 50, cy: 50, r: R, fill: 'none', stroke: p.color, 'stroke-width': 14, 'stroke-dasharray': `${p.share * L} ${L}`, 'stroke-dashoffset': -off * L, transform: 'rotate(-90 50 50)' }); off += p.share; c.onclick = () => go('list', { filter: p.id }); return c; }),
-    h('text', { x: 50, y: 47, 'font-size': 7 }, 'расход'), h('text', { x: 50, y: 58, 'font-size': 9 }, money(total)));
+const money = (v, cur) => new Intl.NumberFormat(LOCALE, { minimumFractionDigits: Math.round(v * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(v) + ' ' + (cur === 'UAH' ? '₴' : cur);
+const options = (list, selected) => list.map(([value, label]) => h('option', { value, selected: value === selected }, label));
+function lockScreen(root) {
+  const input = h('input', { type: 'password', placeholder: T('Пароль'), autofocus: true });
+  root.replaceChildren(h('form', { class: 'lock', onsubmit: async e => { e.preventDefault(); if (!await api.unlock(input.value)) { input.value = ''; input.placeholder = T('Неверный пароль'); } else location.reload(); } }, input, h('button', {}, T('Открыть'))));
 }
 
-const CFG = 'ledger-sync-1';
-const readCfg = () => { try { return JSON.parse(localStorage.getItem(CFG)); } catch { return null; } };
-const writeCfg = c => localStorage.setItem(CFG, JSON.stringify(c));
-const own = { owner: location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '', repo: 'ledger-sync' };
-let busy = false, form = { token: '', password: '' };
+// в поля сумм вводятся только цифры и один разделитель
+const cleanAmount = s => { const [head, ...rest] = s.replace(/[^\d.,\s]/g, '').split(/[.,]/); return rest.length ? head + ',' + rest.join('').replace(/\s/g, '').slice(0, 2) : head; };
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (el.inputMode !== 'decimal') return;
+  // вставленный текст разбираем целиком, чтобы "1.234,50" не превратилось в 1,23
+  const pasted = /Paste|Drop|Replacement/.test(e.inputType), n = pasted ? Core.parseAmount(el.value) : null;
+  const clean = pasted ? (n === null ? '' : String(Math.abs(n)).replace('.', ',')) : cleanAmount(el.value);
+  if (clean === el.value) return;
+  const at = Math.max(0, el.selectionStart - (el.value.length - clean.length));
+  el.value = clean;
+  el.setSelectionRange(at, at);
+}, true);
 
-// первый обмен: берём данные ноутбука; записи с телефона переносим только если попросили
-function adoptWith(keep) {
-  return (local, remote) => {
-    const out = JSON.parse(JSON.stringify(remote));
-    if (!keep) return out;
-    const open = out.accounts.filter(a => !a.archived);
-    const cash = open.find(a => /налич|готів/i.test(a.name)) || open[0], card = open.find(a => a !== cash) || cash;
-    for (const t of local.transactions) {
-      if (out.transactions.some(x => x.id === t.id)) continue;
-      const mine = local.categories.find(c => c.id === t.categoryId) || {};
-      const same = out.categories.filter(c => c.type === t.type);
-      const cat = same.find(c => (c.icon || Icons.guess(c.name)) === mine.icon) || same.find(c => Icons.guess(c.name) === 'other') || same[0];
-      const acc = out.accounts.find(a => a.id === t.accountId) || (t.accountId === 'cash' ? cash : card);
-      out.transactions.push({ ...t, categoryId: cat && cat.id, accountId: acc && acc.id, currency: (acc && acc.currency) || out.settings.base });
+</script>
+<script>
+// Замена системных функций Windows для телефона: тот же window.api, что даёт preload.js на ПК.
+window.api = (() => {
+  const DEMO = !!window.LEDGER_DEMO;
+  const KEY = DEMO ? 'ledger-preview-3' : 'ledger-1', CFG = DEMO ? 'ledger-preview-sync' : 'ledger-sync-1';
+  const LOCK = KEY + '-lock', OPEN = KEY + '-open';
+  const parse = s => { try { return JSON.parse(s); } catch { return null; } };
+  const copy = v => JSON.parse(JSON.stringify(v));
+  const read = k => { try { return parse(localStorage.getItem(k)); } catch { return null; } };
+
+  let data = read(KEY);
+  if (!data || !data.transactions) {
+    try { const raw = localStorage.getItem(KEY); if (raw) localStorage.setItem(KEY + '-broken', raw); } catch {}
+    if (DEMO) data = window.LEDGER_DEMO(); else { data = Core.emptyData(); data.goals = []; }
+  }
+  function store() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); }
+    catch (e) { if (DEMO) return; alert(T('Память приложения заполнена: изменения не сохранены.')); throw e; }
+  }
+  const changed = [], net = [];
+  const notify = () => changed.forEach(f => f());
+  const online = () => net.forEach(f => f(navigator.onLine));
+  addEventListener('online', online); addEventListener('offline', online);
+
+  const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
+  async function hash(pass, salt) {
+    const raw = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits']);
+    return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 100000, hash: 'SHA-256' }, raw, 256));
+  }
+  const locked = () => !!read(LOCK) && !sessionStorage.getItem(OPEN);
+
+  // выбор файла: click() должен произойти прямо из касания пользователя
+  const pickFile = accept => new Promise(done => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    if (accept) input.accept = accept;
+    input.style.display = 'none';
+    input.onchange = () => { done(input.files[0] || null); input.remove(); };
+    input.oncancel = () => { done(null); input.remove(); };
+    document.body.append(input);
+    input.click();
+  });
+  const loaded = {};
+  const script = src => loaded[src] || (loaded[src] = new Promise((ok, fail) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = ok; el.onerror = () => { delete loaded[src]; el.remove(); fail(new Error(T('не загрузилась часть приложения, проверьте интернет'))); };
+    document.head.append(el);
+  }));
+
+  // ---- импорт ----
+  async function unzipEntry(bytes, wanted) {
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const u16 = p => v.getUint16(p, true), u32 = p => v.getUint32(p, true);
+    let end = bytes.length - 22;
+    while (end >= 0 && u32(end) !== 0x06054b50) end--;
+    if (end < 0) throw new Error(T('это не резервная копия Money manager'));
+    const count = u16(end + 10), size = u32(end + 12), offset = u32(end + 16), shift = end - size - offset;
+    let p = offset + shift;
+    for (let i = 0; i < count; i++) {
+      const method = u16(p + 10), packed = u32(p + 20), n = u16(p + 28), skip = n + u16(p + 30) + u16(p + 32);
+      if (new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + n)) === wanted) {
+        if (u32(p + 24) > 100e6) throw new Error(T('база слишком большая'));
+        const local = u32(p + 42) + shift, start = local + 30 + u16(local + 26) + u16(local + 28);
+        const body = bytes.slice(start, start + packed);
+        if (method === 0) return body;
+        return new Uint8Array(await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      }
+      p += 46 + skip;
     }
-    return out;
+    throw new Error(T('в архиве нет базы MyFinance.db'));
+  }
+  async function readBackup(file) {
+    const bytes = await unzipEntry(new Uint8Array(await file.arrayBuffer()), 'MyFinance.db');
+    // база в памяти не умеет режим WAL: помечаем копию как обычную
+    if (bytes[18] === 2) { bytes[18] = 1; bytes[19] = 1; }
+    await script('sql-wasm.js');
+    const SQL = await initSqlJs({ locateFile: f => f });
+    const db = new SQL.Database(bytes);
+    try {
+      return MM.extract(sql => { const st = db.prepare(sql), out = []; while (st.step()) out.push(st.getAsObject()); st.free(); return out; });
+    } finally { db.close(); }
+  }
+  let pending = null;
+  async function pickImport() {
+    const file = await pickFile();   // без фильтра: iPhone не знает расширение .mmbackup и затеняет такие файлы
+    if (!file) return null;
+    if (DEMO) return { error: T('в превью загрузка файлов отключена, в приложении она работает') };
+    try {
+      const name = file.name.toLowerCase();
+      if (/\.(csv|xlsx)$/.test(name)) {
+        let sheets;
+        if (name.endsWith('.csv')) sheets = [{ sheet: file.name, data: Core.parseCSV(await file.text()) }];
+        else { await script('read-excel-file.min.js'); sheets = await readXlsxFile(file); }
+        pending = current => Core.importSheets(current, sheets);
+      } else {
+        const mm = await readBackup(file);
+        pending = current => MM.merge(current, mm, Core.iso(new Date()));
+      }
+      return { name: file.name, report: pending(data).report };
+    } catch (e) { return { error: e.message }; }
+  }
+
+  // ---- фото чеков: лежат в этом телефоне ----
+  const photos = (mode, act) => new Promise((ok, fail) => {
+    const open = indexedDB.open('ledger-receipts', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('files');
+    open.onerror = () => fail(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('files', mode), req = act(tx.objectStore('files'));
+      tx.oncomplete = () => { open.result.close(); ok(req.result); };
+      tx.onerror = () => fail(tx.error);
+    };
+  });
+  async function pickPhoto() {
+    const file = await pickFile('image/*');
+    if (!file) return null;
+    try {
+      const img = await createImageBitmap(file);
+      const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * k); canvas.height = Math.round(img.height * k);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(ok => canvas.toBlob(ok, 'image/jpeg', 0.8));
+      const name = Core.uid() + '.jpg';
+      await photos('readwrite', s => s.put(blob, name));
+      return name;
+    } catch { alert(T('Не получилось сохранить фото.')); return null; }
+  }
+  async function openPhoto(name) {
+    const blob = await photos('readonly', s => s.get(name)).catch(() => null);
+    if (!blob) return alert(T('Это фото сделано на другом устройстве: фото чеков не синхронизируются.'));
+    const dlg = document.querySelector('#viewer'), url = URL.createObjectURL(blob);
+    const img = document.createElement('img');
+    img.src = url; img.alt = T('Чек');
+    dlg.onclick = () => dlg.close();
+    dlg.onclose = () => { URL.revokeObjectURL(url); dlg.replaceChildren(); };
+    dlg.replaceChildren(img);
+    dlg.showModal();
+  }
+
+  async function exportFile() {
+    const name = `ledger-${Core.iso(new Date())}.csv`;
+    const file = new File([Core.toCSV(data)], name, { type: 'text/csv' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return true; }
+      catch (e) { if (e.name === 'AbortError') return false; }
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    return true;
+  }
+
+  // ---- курсы НБУ ----
+  async function rates() {
+    if (DEMO) return null;
+    try {
+      const res = await fetch('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+      if (!res.ok) return null;
+      const out = {};
+      for (const r of await res.json()) out[r.cc] = r.rate;
+      return { rates: out, date: Core.iso(new Date()) };
+    } catch { return null; }
+  }
+  async function refreshRates() {
+    const r = await rates();
+    if (!r || (r.date === data.settings.ratesDate && JSON.stringify(r.rates) === JSON.stringify(data.settings.rates))) return;
+    data.settings.rates = r.rates; data.settings.ratesDate = r.date; store(); notify();
+  }
+  setTimeout(refreshRates, 500); setInterval(refreshRates, 3600e3); addEventListener('online', refreshRates);
+
+  // ---- синхронизация ----
+  // первый обмен: берём данные ноутбука; записи с телефона переносим только если попросили
+  function adoptWith(keep) {
+    return (local, remote) => {
+      const out = copy(remote);
+      if (!keep) return out;
+      const open = out.accounts.filter(a => !a.archived);
+      const cash = open.find(a => /налич|готів/i.test(a.name)) || open[0], card = open.find(a => a !== cash) || cash;
+      for (const t of local.transactions) {
+        if (out.transactions.some(x => x.id === t.id)) continue;
+        const mine = local.categories.find(c => c.id === t.categoryId) || {};
+        const same = out.categories.filter(c => c.type === t.type);
+        const icon = mine.icon || Icons.guess(mine.name || '');
+        const cat = same.find(c => c.name === mine.name) || same.find(c => (c.icon || Icons.guess(c.name)) === icon) || same.find(c => Icons.guess(c.name) === 'other') || same[0];
+        const acc = out.accounts.find(a => a.id === t.accountId) || (t.accountId === 'cash' ? cash : card);
+        out.transactions.push({ ...t, categoryId: cat ? cat.id : '', accountId: acc && acc.id, currency: t.currency || (acc && acc.currency) || out.settings.base });
+      }
+      return out;
+    };
+  }
+  let running = null;
+  async function exchange(next) {
+    if (DEMO) return { ok: false, message: T('Это превью: обмен с ноутбуком здесь отключён.') };
+    if (locked()) return { ok: false, message: T('Сначала введите пароль приложения') };
+    const saved = read(CFG);
+    let cfg, base;
+    if (next) {
+      cfg = { owner: next.owner.trim(), repo: next.repo.trim(), token: next.token.trim(), password: next.password };
+      base = saved && saved.owner === cfg.owner && saved.repo === cfg.repo ? saved.base : null;
+    } else if (saved) { cfg = saved; base = saved.base; }
+    else return { ok: false, message: T('Сначала подключите синхронизацию в настройках') };
+    const first = !base, keep = next ? next.keep : undefined;
+    if (first && keep === undefined && data.transactions.length) return { ok: false, ask: data.transactions.length, message: '' };
+    try {
+      if (first) localStorage.setItem(KEY + '-backup', JSON.stringify(data));
+      const snapshot = await Sync.run({ cfg, base, canCreate: false, fetcher: (u, o) => fetch(u, o), getLocal: () => data, apply: x => { data = x; store(); }, adopt: first ? adoptWith(!!keep) : null });
+      localStorage.setItem(CFG, JSON.stringify({ owner: cfg.owner, repo: cfg.repo, token: cfg.token, password: cfg.password, base: snapshot, last: Date.now() }));
+      return { ok: true, message: T('Синхронизировано') };
+    } catch (e) { return { ok: false, message: e.message }; }
+  }
+
+  return {
+    web: true,
+    get lang() { try { return localStorage.getItem('ledger-lang') || 'uk'; } catch { return 'uk'; } },
+    setLang: v => { localStorage.setItem('ledger-lang', v); location.reload(); },
+    owner: location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : '',
+    load: async () => locked() ? { locked: true } : { locked: false, data: copy(data), hasPassword: !!read(LOCK), autostart: false },
+    save: async next => { if (locked()) return false; data = Sync.stamp(data, copy(next)); store(); return true; },
+    unlock: async pass => {
+      const lock = read(LOCK);
+      if (lock && await hash(pass, lock.salt) !== lock.hash) return false;
+      sessionStorage.setItem(OPEN, '1'); return true;
+    },
+    setPassword: async pass => {
+      if (locked()) return false;
+      if (pass) { const salt = hex(crypto.getRandomValues(new Uint8Array(16))); localStorage.setItem(LOCK, JSON.stringify({ salt, hash: await hash(pass, salt) })); sessionStorage.setItem(OPEN, '1'); }
+      else localStorage.removeItem(LOCK);
+      return true;
+    },
+    pickImport,
+    applyImport: async () => {
+      if (locked() || !pending) return false;
+      const before = copy(data);
+      data = Sync.stamp(before, pending(data).data); pending = null; store(); return true;
+    },
+    pickPhoto, openPhoto, exportFile, rates,
+    syncStatus: async () => { const c = read(CFG); return c ? { owner: c.owner, repo: c.repo, last: c.last || null } : null; },
+    sync: next => running || (running = exchange(next).finally(() => { running = null; })),
+    forget: async () => localStorage.removeItem(CFG),
+    netState: async () => online(),
+    onNet: f => net.push(f),
+    onChanged: f => changed.push(f)
   };
+})();
+
+</script>
+<script>
+// То, что есть только на телефоне: нижнее меню, шапка и быстрый ввод с крупными клавишами.
+const MORE = ['compare', 'recurring', 'goals', 'manage', 'settings'];
+function phoneNav() {
+  const go = page => () => { if (page === 'list') Object.assign(ui, { categoryId: '', accountId: '' }); ui.page = page; $('main').scrollTop = 0; render(); };
+  const due = Core.due(D, today()).length;
+  $('header').replaceChildren(h('b', {}, 'LEDGER'), h('small', {}, window.LEDGER_DEMO ? T('ПРЕВЬЮ // ДАННЫЕ ВЫДУМАНЫ') : 'v0.3'),
+    syncInfo ? h('button', { disabled: syncBusy, onclick: () => runSync() }, syncBusy ? T('Обмен…') : T('⇄ Синхр.')) : '');
+  const item = (page, name) => h('button', { class: ui.page === page ? 'on' : '', onclick: go(page) }, name);
+  $('nav').replaceChildren(item('home', T('Обзор')), item('list', T('Операции')),
+    h('button', { class: 'plus' + (ui.page === 'add' ? ' on' : ''), 'aria-label': T('Добавить'), onclick: go('add') }, '+'),
+    item('accounts', T('Счета')),
+    h('button', { class: MORE.includes(ui.page) ? 'on' : '', onclick: () => {
+      const dlg = $('dialog');
+      dlg.replaceChildren(h('form', { method: 'dialog' }, h('h2', {}, T('Ещё')),
+        PAGES.filter(p => MORE.includes(p[0])).map(([id, name]) => h('button', { type: 'button', onclick: () => { dlg.close(); go(id)(); } }, name + (id === 'recurring' && due ? ` (${due})` : ''))),
+        h('button', {}, T('Закрыть'))));
+      dlg.showModal();
+    } }, T('Ещё') + (due ? ` (${due})` : '')));
 }
 
-async function doSync(keep) {
-  const cfg = readCfg() || { ...own, token: form.token.trim(), password: form.password };
-  if (!cfg.owner || !cfg.token || cfg.password.length < 8) { ui.msg = 'Вставьте токен и пароль (не короче 8 знаков).'; return render(); }
-  const first = !cfg.base;
-  if (first && keep === undefined && D.transactions.length) { ui.ask = 'first'; return render(); }
-  busy = true; ui.ask = null; ui.msg = 'Обмен…'; render();
-  try {
-    if (first) localStorage.setItem(KEY + '-backup', JSON.stringify(D));
-    const base = await Sync.run({ cfg, base: cfg.base, fetcher: (u, o) => fetch(u, o), getLocal: () => D, apply: x => { D = x; store(); }, canCreate: false, adopt: first ? adoptWith(!!keep) : null });
-    writeCfg({ ...cfg, base, last: Date.now() });
-    form = { token: '', password: '' };
-    ui.msg = 'Синхронизировано.';
-  } catch (e) { ui.msg = e.message; }
-  busy = false; render();
+const draft = { type: 'expense', amount: '', categoryId: '', accountId: '', note: '', date: '' };
+function quickAdd() {
+  const open = D.accounts.filter(a => !a.archived), accounts = open.length ? open : D.accounts;
+  if (!accounts.some(a => a.id === draft.accountId)) draft.accountId = accounts[0].id;
+  const cats = D.categories.filter(c => c.type === draft.type);
+  if (!cats.some(c => c.id === draft.categoryId)) draft.categoryId = (cats[0] || {}).id;
+  const text = () => (draft.amount || '0').replace('.', ',') + ' ' + money(0, curOf(accOf(draft.accountId))).slice(2);
+  const ready = () => +draft.amount > 0 && !!draft.categoryId;
+  const shown = h('div', { class: 'q-amount' }, text());
+  const ok = h('button', { class: 'q-save', disabled: !ready(), onclick: async () => {
+    const date = draft.date || today();
+    D.transactions.push({ id: Core.uid(), type: draft.type, categoryId: draft.categoryId, amount: +draft.amount, currency: curOf(accOf(draft.accountId)), accountId: draft.accountId, date, note: draft.note.trim(), tags: [] });
+    Object.assign(draft, { amount: '', note: '', date: '' });
+    Object.assign(ui, { page: 'list', kind: 'month', anchor: date, q: '', type: '', categoryId: '', accountId: '', sort: 'date' });
+    await save();
+  } }, T('Записать'));
+  const press = k => () => {
+    let a = draft.amount;
+    if (k === '⌫') a = a.slice(0, -1);
+    else if (k === ',') a = a.includes('.') ? a : (a || '0') + '.';
+    else if (!/\.\d\d$/.test(a) && a.replace(/\..*/, '').length < 9) a = a === '0' ? k : a + k;
+    draft.amount = a; shown.textContent = text(); ok.disabled = !ready();
+  };
+  const type = (v, name) => h('button', { class: draft.type === v ? 'on' : '', onclick: () => { draft.type = v; render(); } }, name);
+  return [h('div', { class: 'q-two' }, type('expense', T('Расход')), type('income', T('Доход'))), shown,
+    h('div', { class: 'q-cats' }, cats.map(c => h('button', { class: draft.categoryId === c.id ? 'on' : '', onclick: () => { draft.categoryId = c.id; render(); } }, Icons.of(c, 26), h('span', {}, c.name)))),
+    h('div', { class: 'q-pad' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map(k => h('button', { onclick: press(k) }, k))),
+    ok,
+    h('h3', {}, T('Подробности')),
+    h('div', { class: 'q-two' }, accounts.map(a => h('button', { class: draft.accountId === a.id ? 'on' : '', onclick: () => { draft.accountId = a.id; render(); } }, a.name))),
+    h('div', { class: 'q-two' }, h('input', { type: 'date', 'aria-label': T('Дата'), value: draft.date || today(), onchange: e => { draft.date = e.target.value; } }), h('input', { placeholder: T('Комментарий'), value: draft.note, oninput: e => { draft.note = e.target.value; } })),
+    h('div', { class: 'q-two' }, h('button', { onclick: () => editTx() }, T('Полная форма: теги, чек, валюта')))];
 }
 
-function syncScreen() {
-  const cfg = readCfg();
-  const field = (name, label) => h('input', { type: 'password', placeholder: label, value: form[name], autocomplete: 'off', style: 'margin-top:6px', oninput: e => form[name] = e.target.value });
-  return [h('h2', {}, 'СИНХРОНИЗАЦИЯ'),
-    cfg ? null : [h('div', { class: 'note' }, 'Один раз: вставьте токен GitHub и тот же пароль шифрования, что на ноутбуке. Репозиторий: ' + own.owner + '/' + own.repo), field('token', 'Токен GitHub'), field('password', 'Пароль шифрования')],
-    ui.ask === 'first' ? [h('div', { class: 'note' }, `На телефоне уже есть записи: ${D.transactions.length}. Что с ними сделать?`),
-      h('button', { class: 'full', onclick: () => doSync(false) }, 'Это пробные: взять только данные ноутбука'),
-      h('button', { class: 'full', onclick: () => doSync(true) }, 'Настоящие: добавить их к данным ноутбука')]
-      : h('button', { class: 'primary', disabled: busy, onclick: () => doSync() }, '⇄ Синхронизировать'),
-    ui.msg ? h('div', { class: 'note' }, ui.msg) : null,
-    cfg && cfg.last ? h('div', { class: 'sub', style: 'margin-top:8px' }, 'последний обмен ' + new Date(cfg.last).toLocaleString('ru-RU')) : null,
-    cfg ? h('button', { class: 'full', style: 'margin-top:24px', onclick: () => { localStorage.removeItem(CFG); ui.msg = 'Отключено. Записи на телефоне остались.'; render(); } }, 'Отключить и ввести токен заново') : null];
+</script>
+<script>
+// Подсказка у курсора
+const tipBox = document.body.appendChild(h('div', { id: 'tip' }));
+let tipLeave = null;
+const hideTip = () => { tipBox.style.display = 'none'; if (tipLeave) tipLeave(); tipLeave = null; };
+const tipBody = lines => { const [title, ...rows] = lines(); tipBox.replaceChildren(h('b', {}, title), ...rows.map(([k, v]) => h('div', {}, h('span', {}, k), h('span', {}, v)))); tipBox.style.display = 'block'; };
+function tip(el, lines, enter, leave) {
+  // на телефоне курсора нет: подсказка по касанию, закрывается касанием мимо
+  if (window.api && api.web) {
+    el.addEventListener('click', e => { e.stopPropagation(); hideTip(); tipBody(lines); tipLeave = leave || null; if (enter) enter(); });
+    return el;
+  }
+  const move = e => {
+    const w = tipBox.offsetWidth, hh = tipBox.offsetHeight;
+    tipBox.style.left = Math.min(e.clientX + 18, innerWidth - w - 8) + 'px';
+    tipBox.style.top = (e.clientY + 20 + hh > innerHeight ? e.clientY - hh - 10 : e.clientY + 20) + 'px';
+  };
+  el.addEventListener('mouseenter', e => {
+    tipBody(lines); move(e); if (enter) enter();
+  });
+  el.addEventListener('mousemove', move);
+  el.addEventListener('mouseleave', () => { tipBox.style.display = 'none'; if (leave) leave(); });
+  return el;
 }
 
-const screens = {
+document.addEventListener('click', () => { if (window.api && api.web) hideTip(); });
+
+// Обрыв связи: тот же ритм и цвета, что у виджета Sinoptik
+(function () {
+  const noise = h('canvas', { width: 160, height: 200 }), bars = h('div', { class: 'glitch-bars' }, Array.from({ length: 14 }, () => h('i')));
+  const red = h('span', { class: 'r' }, 'LOST CONNECTION'), blue = h('span', { class: 'b' }, 'LOST CONNECTION');
+  const stamp = h('div', { class: 'stamp' });
+  const text = h('div', { class: 'lost-text' }, h('div', { class: 'tri' }, '▲'), h('div', { class: 'plate' }, red, blue, h('span', { class: 'm' }, 'LOST CONNECTION')),
+    h('div', {}, T('НЕТ ИНТЕРНЕТА // ДАННЫЕ СКРЫТЫ')), stamp, h('button', { onclick: () => stop(true) }, T('■ РАБОТАТЬ БЕЗ СЕТИ')));
+  const box = document.body.appendChild(h('div', { id: 'lost' }, noise, bars, text));
+  const ctx = noise.getContext('2d'), rnd = (a, b) => a + Math.floor(Math.random() * (b - a));
+  let timer = null, frame = 0, dismissed = false, lastOk = new Date();
+
+  // 10 кадров шума готовятся один раз, как в виджете погоды
+  let frames = null;
+  const makeFrames = () => Array.from({ length: 10 }, () => {
+    const img = ctx.createImageData(noise.width, noise.height);
+    for (let i = 0; i < img.data.length; i += 4) img.data.set(Math.random() < 0.5 ? [69, 65, 56, rnd(0, 255)] : [218, 212, 187, rnd(0, 120)], i);
+    return img;
+  });
+  function tick() {
+    if (document.hidden) return;   // окно не видно: не рисуем
+    const f = frame++, burst = f < 12 || f % 47 < 5, amp = burst ? 9 : 2;
+    ctx.putImageData(frames[f % frames.length], 0, 0);
+    noise.style.opacity = f < 12 ? 0.5 : burst ? 0.34 : 0.14;
+    document.body.classList.toggle('lost', f >= 12);
+    const target = document.querySelector('#w .body') || document.querySelector('main');
+    if (target) { target.style.transform = f < 12 ? `translateX(${rnd(-14, 15)}px)` : ''; target.style.opacity = f < 12 ? Math.max(0, (1 - f / 12) * rnd(3, 11) / 10) : ''; }
+    const blink = rnd(0, 100);
+    text.style.opacity = f < 12 ? 0 : blink < 6 ? 0.15 : blink < 20 ? 0.6 : 1;
+    text.style.transform = `translateX(${burst ? rnd(-6, 7) : 0}px)`;
+    red.style.transform = `translateX(${-rnd(0, amp + 1)}px)`; blue.style.transform = `translateX(${rnd(0, amp + 1)}px)`;
+    if (f % 3 === 0) for (const r of bars.children) r.style.cssText = `width:${rnd(16, 100)}%;height:${burst ? rnd(2, 14) : rnd(1, 4)}px;opacity:${burst ? 0.35 : 0.18};left:${rnd(0, 50)}%;top:${rnd(0, 100)}%`;
+  }
+  function start() {
+    if (timer || dismissed) return;
+    frames ||= makeFrames();
+    frame = 0; stamp.textContent = T('связь была: {0}', lastOk.toTimeString().slice(0, 5));
+    const head = document.querySelector('#w header');
+    box.style.top = head ? head.getBoundingClientRect().bottom + 'px' : '0';
+    box.style.display = 'block'; timer = setInterval(tick, 60);
+  }
+  function stop(byUser) {
+    dismissed = !!byUser;
+    clearInterval(timer); timer = null; box.style.display = 'none'; document.body.classList.remove('lost');
+    const target = document.querySelector('#w .body') || document.querySelector('main');
+    if (target) { target.style.transform = ''; target.style.opacity = ''; }
+  }
+  api.onNet(online => { if (online) { lastOk = new Date(); stop(false); } else start(); });
+  api.netState();
+})();
+
+</script>
+<script>
+const PAGES = [['home', T('Обзор')], ['list', T('Операции')], ['compare', T('Сравнение')], ['recurring', T('Регулярные')], ['accounts', T('Счета')], ['goals', T('Цели')], ['manage', T('Категории')], ['settings', T('Настройки')]];
+const KINDS = [['day', T('День')], ['week', T('Неделя')], ['month', T('Месяц')], ['year', T('Год')], ['all', T('Всё время')], ['custom', T('Период')]];
+const today = () => Core.iso(new Date());
+const ui = { page: 'home', kind: 'month', anchor: today(), custom: ['', ''], pie: 'expense', q: '', type: '', categoryId: '', accountId: '', sort: 'date', a: today().slice(0, 7), b: Core.shift('month', today(), -1).slice(0, 7) };
+let state, D;
+const base = () => D.settings.base;
+const catOf = id => D.categories.find(c => c.id === id) || { name: T('Корректировка'), color: '#888' };
+const accOf = id => D.accounts.find(a => a.id === id) || { name: '?', currency: base() };
+const curOf = a => a.currency || base();
+
+function editTransfer(x) {
+  const t = x || { date: today(), from: D.accounts[0].id, to: (D.accounts[1] || D.accounts[0]).id };
+  const list = D.accounts.map(a => [a.id, `${a.name} (${curOf(a)})`]);
+  const from = h('select', {}, options(list, t.from)), to = h('select', {}, options(list, t.to));
+  const amount = h('input', { placeholder: T('Сколько списать'), inputmode: 'decimal', value: t.amount || '' });
+  const got = h('input', { placeholder: T('Сколько зачислить (если валюта другая)'), inputmode: 'decimal', value: t.toAmount && t.toAmount !== t.amount ? t.toAmount : '' });
+  const date = h('input', { type: 'date', value: t.date, required: true });
+  const note = h('input', { placeholder: T('Комментарий'), value: t.note || '' });
+  dialogForm(T('Перевод'), [from, to, amount, got, date, note], async () => {
+    const v = Core.parseAmount(amount.value), w = Core.parseAmount(got.value);
+    const differ = curOf(accOf(from.value)) !== curOf(accOf(to.value));
+    if (!v || v < 0 || from.value === to.value) { amount.focus(); return false; }
+    if (differ && !(w > 0)) { got.focus(); return false; }
+    const next = { ...t, id: t.id || Core.uid(), from: from.value, to: to.value, amount: v, toAmount: differ ? w : v, date: date.value, note: note.value.trim() };
+    D.transfers = D.transfers.filter(y => y.id !== next.id).concat(next); await save();
+  }, x && h('button', { type: 'button', onclick: async () => { if (confirm(T('Удалить перевод?'))) { D.gone.push(x.id); D.transfers = D.transfers.filter(y => y.id !== x.id); $('dialog').close(); await save(); } } }, T('Удалить')));
+}
+function accountCards() {
+  const b = Core.balances(D);
+  return h('div', { class: 'cards small' }, D.accounts.filter(a => !a.archived || b[a.id]).map(a => h('div', { class: 'card' }, h('span', { class: 'mute' }, a.name + (a.hidden ? T(' (вне итога)') : '')), h('b', {}, money(b[a.id], curOf(a))))));
+}
+const mark = c => h('span', { class: 'mark', style: 'color:' + c.color }, Icons.of(c));
+function pickIcon(cat) {
+  const dlg = $('dialog');
+  dlg.replaceChildren(h('form', { method: 'dialog' }, h('h2', {}, T('Значок: {0}', cat.name)),
+    h('div', { class: 'icons' }, Object.entries(Icons.list).map(([key, [title]]) => h('button', { type: 'button', title: T(title), class: (cat.icon || Icons.guess(cat.name)) === key ? 'on' : '', onclick: async () => { cat.icon = key; dlg.close(); await save(); } }, Icons.icon(key, null, 24)))),
+    h('button', {}, T('Отмена'))));
+  dlg.showModal();
+}
+async function save() { await api.save(D); render(); }
+const monthName = m => new Intl.DateTimeFormat(LOCALE, { month: 'long', year: 'numeric' }).format(Core.fromISO(m + '-01'));
+const dayName = d => new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', weekday: 'short' }).format(Core.fromISO(d));
+
+function dialogForm(title, fields, onOk, extra) {
+  const dlg = $('dialog');
+  dlg.replaceChildren(h('form', { onsubmit: async e => { e.preventDefault(); if (await onOk() !== false) dlg.close(); } },
+    h('h2', {}, title), ...fields, h('div', { class: 'bar' }, h('button', {}, T('Сохранить')), h('button', { type: 'button', onclick: () => dlg.close() }, T('Отмена')), extra || '')));
+  dlg.showModal();
+}
+
+function editTx(tx) {
+  const t = tx || { type: 'expense', date: today(), currency: curOf(D.accounts.find(a => !a.archived) || D.accounts[0]), accountId: (D.accounts.find(a => !a.archived) || D.accounts[0]).id, tags: [] };
+  let photo = t.photo;
+  const type = h('select', {}, options([['expense', T('Расход')], ['income', T('Доход')]], t.type));
+  const amount = h('input', { placeholder: T('Сумма'), inputmode: 'decimal', value: t.amount || '', autofocus: true });
+  const currency = h('input', { value: t.currency, maxlength: 5, title: T('Валюта') });
+  const cat = h('select');
+  const fill = () => cat.replaceChildren(...options([...(t.adjust ? [['', T('Корректировка баланса')]] : []), ...D.categories.filter(c => c.type === type.value).map(c => [c.id, c.name])], t.categoryId));
+  type.onchange = fill; fill();
+  const account = h('select', { onchange: e => { currency.value = curOf(accOf(e.target.value)); } }, options(D.accounts.map(a => [a.id, a.name]), t.accountId));
+  const date = h('input', { type: 'date', value: t.date, required: true });
+  const note = h('input', { placeholder: T('Комментарий'), value: t.note || '' });
+  const tags = h('input', { placeholder: T('Теги через запятую'), value: (t.tags || []).join(', ') });
+  const pic = h('button', { type: 'button', onclick: async () => { const n = await api.pickPhoto(); if (n) { photo = n; pic.textContent = T('Чек прикреплён'); } } }, photo ? T('Заменить фото чека') : T('Фото чека'));
+  dialogForm(tx ? T('Изменить') : T('Новая операция'), [type, h('div', { class: 'bar' }, amount, currency), cat, account, date, note, tags, h('div', { class: 'bar' }, pic, t.photo ? h('button', { type: 'button', onclick: () => api.openPhoto(t.photo) }, T('Открыть')) : '')], async () => {
+    const v = Core.parseAmount(amount.value);
+    if (!v || v < 0 || (!cat.value && !t.adjust)) { amount.focus(); return false; }
+    const next = { ...t, id: t.id || Core.uid(), type: type.value, amount: v, currency: Core.normCurrency(currency.value) || base(), categoryId: cat.value, accountId: account.value, date: date.value, note: note.value.trim(), tags: tags.value.split(',').map(s => s.trim()).filter(Boolean), photo };
+    if (next.amount !== t.amount || next.currency !== t.currency) delete next.uah;
+    next.adjust = t.adjust && !next.categoryId;
+    const i = D.transactions.findIndex(x => x.id === next.id);
+    if (i < 0) D.transactions.push(next); else D.transactions[i] = next;
+    await save();
+  }, tx && h('button', { type: 'button', onclick: async () => { if (confirm(T('Удалить эту операцию?'))) { D.gone.push(t.id); D.transactions = D.transactions.filter(x => x.id !== t.id); $('dialog').close(); await save(); } } }, T('Удалить')));
+}
+
+const txRow = t => api.web ? h('div', { class: 'row', onclick: () => editTx(t) },
+  mark(catOf(t.categoryId)),
+  h('span', { class: 'grow' }, catOf(t.categoryId).name, h('small', {}, [t.note, ...(t.tags || []).map(x => '#' + x), t.photo ? T('[чек]') : ''].filter(Boolean).join('  '))),
+  h('span', { class: t.type }, (t.type === 'expense' ? '−' : '+') + money(t.amount, t.currency)))
+: h('div', { class: 'row', ondblclick: () => editTx(t) },
+  mark(catOf(t.categoryId)),
+  h('span', {}, catOf(t.categoryId).name),
+  h('span', { class: 'grow mute' }, [t.note, ...(t.tags || []).map(x => '#' + x), t.photo ? T('[чек]') : ''].filter(Boolean).join('  ')),
+  h('span', { class: t.type }, (t.type === 'expense' ? '−' : '+') + money(t.amount, t.currency)),
+  h('button', { onclick: () => editTx(t) }, '✎'));
+
+function grouped(list) {
+  if (!list.length) return [h('p', { class: 'mute' }, T('Здесь пока нет операций.'))];
+  const out = []; let day = '';
+  const shown = list.slice(0, 500);
+  for (const t of shown) {
+    if (ui.sort === 'date' && t.date !== day) {
+      day = t.date;
+      const s = Core.totals(D, list.filter(x => x.date === day));
+      out.push(h('div', { class: 'day' }, h('span', {}, dayName(day)), h('span', {}, `−${money(s.expense, base())}  +${money(s.income, base())}`)));
+    }
+    out.push(txRow(t));
+  }
+  if (list.length > shown.length) out.push(h('p', { class: 'mute' }, T('Показаны {0} из {1}. Сузьте период или поиск.', shown.length, list.length)));
+  return out;
+}
+
+function periodBar() {
+  const [from, to] = Core.range(ui.kind, ui.anchor, ui.custom);
+  const label = ui.kind === 'month' ? monthName(ui.anchor.slice(0, 7)) : ui.kind === 'year' ? ui.anchor.slice(0, 4) : ui.kind === 'day' ? dayName(from) : ui.kind === 'week' ? `${from} — ${to}` : '';
+  const go = dir => { ui.anchor = Core.shift(ui.kind, ui.anchor, dir); render(); };
+  const edge = i => h('input', { type: 'date', value: ui.custom[i], onchange: e => { ui.custom[i] = e.target.value; render(); } });
+  return h('div', { class: 'bar' }, ...KINDS.map(([k, n]) => h('button', { class: ui.kind === k ? 'on' : '', onclick: () => { ui.kind = k; render(); } }, n)),
+    label ? h('span', {}, h('button', { onclick: () => go(-1) }, '‹'), ' ', label, ' ', h('button', { onclick: () => go(1) }, '›')) : '',
+    ui.kind === 'custom' ? [edge(0), edge(1)] : '');
+}
+function current() { const [from, to] = Core.range(ui.kind, ui.anchor, ui.custom); return Core.filter(D.transactions, { from, to }).sort((a, b) => b.date.localeCompare(a.date)); }
+
+function donut(parts, list) {
+  const R = 60, C = 2 * Math.PI * R, total = parts.reduce((s, p) => s + p.value, 0); let off = 0;
+  const top = h('text', { x: 80, y: 74, 'text-anchor': 'middle' }, T('Всего'));
+  const mid = h('text', { x: 80, y: 91, 'text-anchor': 'middle', style: 'fill:var(--ink);font-size:14px' }, money(total, base()));
+  const svg = h('svg', { width: 220, height: 220, viewBox: '0 0 160 160', class: 'donut' });
+  svg.append(...parts.map(p => {
+    const len = p.share * C, percent = (p.share * 100).toFixed(1).replace('.', ',') + '%';
+    const el = h('circle', { cx: 80, cy: 80, r: R, fill: 'none', stroke: p.color, 'stroke-width': 22, 'stroke-dasharray': `${Math.max(len - 1, 0.5)} ${C}`, 'stroke-dashoffset': -off, transform: 'rotate(-90 80 80)' });
+    off += len;
+    return tip(el, () => {
+      const ops = list.filter(t => t.type === ui.pie && t.categoryId === p.id && (!t.adjust || D.settings.countAdjust));
+      const values = ops.map(t => Core.valueOf(D.settings, t) || 0);
+      return [p.name, [T('Сумма'), money(p.value, base())], [T('Доля'), percent], [T('Операций'), ops.length], [T('Средняя'), money(Math.round(p.value / (ops.length || 1)), base())], [T('Самая крупная'), money(Math.max(0, ...values), base())]];
+    }, () => { top.textContent = p.name; mid.textContent = percent; }, () => { top.textContent = T('Всего'); mid.textContent = money(total, base()); });
+  }), top, mid);
+  return svg;
+}
+
+function bars(series) {
+  const W = innerWidth < 600 ? 360 : 720, H = 190, max = Math.max(1, ...series.flatMap(m => [m.income, m.expense])), step = W / series.length;
+  const svg = h('svg', { width: '100%', viewBox: `0 0 ${W} ${H + 22}`, class: 'bars' });
+  series.forEach((m, i) => {
+    const bar = (v, dx, color) => h('rect', { x: i * step + dx, y: H - v / max * (H - 16), width: step * 0.3, height: v / max * (H - 16), fill: color });
+    const hit = h('rect', { x: i * step, y: 0, width: step, height: H + 22, class: 'hit' });
+    svg.append(bar(m.income, step * 0.18, '#5c6b41'), bar(m.expense, step * 0.52, '#8c4b3f'),
+      h('text', { x: i * step + step / 2, y: H + 15, 'text-anchor': 'middle' }, new Intl.DateTimeFormat(LOCALE, { month: 'short' }).format(Core.fromISO(m.month + '-01')).slice(0, innerWidth < 600 ? 3 : 9)), hit);
+    tip(hit, () => [monthName(m.month), [T('Доходы'), money(m.income, base())], [T('Расходы'), money(m.expense, base())], [T('Итог'), money(m.balance, base())],
+      [T('Потрачено от дохода'), m.income ? Math.round(m.expense / m.income * 100) + '%' : T('нет дохода')],
+      [T('К прошлому месяцу'), i && series[i - 1].expense ? (m.expense >= series[i - 1].expense ? '+' : '') + Math.round((m.expense / series[i - 1].expense - 1) * 100) + T('% расходов') : T('нет данных')]]);
+  });
+  return svg;
+}
+
+// название, которое программа дала цели сама, показываем на выбранном языке; свои названия не трогаем
+const goalName = g => g.name === 'Покупка автомобиля' ? T('Покупка автомобиля') : g.name;
+function editGoal(g) {
+  const x = g || { target: 0, saved: 0, currency: base() };
+  const name = h('input', { placeholder: T('На что копим'), value: x.name || '', required: true });
+  const target = h('input', { placeholder: T('Нужная сумма'), inputmode: 'decimal', value: x.target || '' });
+  const currency = h('input', { placeholder: T('Валюта'), value: x.currency, maxlength: 5 });
+  const account = h('select', {}, options([['', T('Откладываю вручную')], ...D.accounts.filter(a => !a.archived).map(a => [a.id, T('Считать по счёту: {0}', a.name)])], x.accountId || ''));
+  const saved = h('input', { placeholder: T('Уже отложено (если вручную)'), inputmode: 'decimal', value: x.saved || '' });
+  dialogForm(g ? T('Цель') : T('Новая цель'), [name, h('div', { class: 'bar' }, target, currency), account, saved], async () => {
+    const v = Core.parseAmount(target.value);
+    if (!(v > 0)) { target.focus(); return false; }
+    const item = { ...x, id: x.id || Core.uid(), name: name.value.trim(), target: v, currency: Core.normCurrency(currency.value) || base(), accountId: account.value || undefined, saved: Core.parseAmount(saved.value) || 0 };
+    const i = D.goals.findIndex(y => y.id === item.id);
+    if (i < 0) D.goals.push(item); else D.goals[i] = item;
+    await save();
+  }, g && h('button', { type: 'button', onclick: async () => { if (confirm(T('Удалить цель?'))) { D.goals = D.goals.filter(y => y.id !== g.id); $('dialog').close(); await save(); } } }, T('Удалить')));
+}
+function goalCard(g) {
+  const p = Core.progress(D, g);
+  const bar = tip(meter(p.share), () => [goalName(g), [T('Накоплено'), money(Math.round(p.saved), g.currency)], [T('Нужно'), g.target ? money(g.target, g.currency) : T('не указано')], [T('Осталось'), g.target ? money(Math.round(p.left), g.currency) : '—'], [T('Готово'), Math.round(p.share * 100) + '%']]);
+  return h('div', { class: 'card goal' }, h('div', { class: 'bar' }, h('b', {}, goalName(g)), h('button', { onclick: () => editGoal(g) }, g.target ? '✎' : T('Указать сумму'))),
+    bar, h('span', { class: 'mute' }, g.target ? `${T('{0} из {1}', money(Math.round(p.saved), g.currency), money(g.target, g.currency))} · ${Math.round(p.share * 100)}%` : T('Сумма ещё не указана')));
+}
+
+const pages = {
   home() {
-    const list = inMonth(), t = Core.totals(D, list), parts = Core.byCategory(D, list, 'expense').sort((a, b) => b.value - a.value);
-    const box = (label, v, cls) => h('div', {}, h('small', {}, label), h('span', { class: cls }, money(v)));
-    return [monthBar(), h('div', { class: 'big' }, money(Core.worth(D))), h('div', { class: 'sub' }, 'всего на счетах'),
-      h('div', { class: 'boxes' }, box('ДОХОД', t.income, 'income'), box('РАСХОД', t.expense, 'expense'), box('ИТОГ', t.balance)),
-      h('h2', {}, 'ПО КАТЕГОРИЯМ'),
-      parts.length ? [donut(parts, t.expense), parts.map(p => h('button', { class: 'row', onclick: () => go('list', { filter: p.id }) }, mark(catOf(p.id)), h('span', { class: 'grow' }, p.name, h('small', {}, Math.round(p.share * 100) + '%')), h('span', {}, money(p.value))))] : h('div', { class: 'note' }, 'За этот месяц расходов нет.')];
+    const list = current(), s = Core.totals(D, list), parts = Core.byCategory(D, list, ui.pie);
+    const card = (title, v, cls) => h('div', { class: 'card' }, h('span', { class: 'mute' }, title), h('b', { class: cls }, money(v, base())));
+    return [h('div', { class: 'worth' }, h('b', {}, money(Core.worth(D), base())), h('span', {}, T('всего на счетах')), h('span', {}, rateLine())),
+      periodBar(),
+      h('div', { class: 'cards' }, card(T('Доходы'), s.income, 'income'), card(T('Расходы'), s.expense, 'expense'), card(T('Баланс за период'), s.balance)),
+      
+      s.missing.length ? h('p', { class: 'expense' }, T('Нет курса для {0}: эти операции не вошли в суммы. Обновите курсы в настройках.', s.missing.join(', '))) : '',
+      h('h3', {}, T('По категориям')),
+      h('div', { class: 'bar' }, [['expense', T('Расходы')], ['income', T('Доходы')]].map(([k, n]) => h('button', { class: ui.pie === k ? 'on' : '', onclick: () => { ui.pie = k; render(); } }, n))),
+      h('div', { class: 'split' }, h('div', { style: 'flex:0;min-width:180px' }, donut(parts, list)),
+        h('div', {}, parts.map(p => h('div', { class: 'row', onclick: () => { Object.assign(ui, { page: 'list', categoryId: p.id }); render(); } }, mark(catOf(p.id)), h('span', { class: 'grow' }, p.name), h('span', { class: 'mute' }, Math.round(p.share * 100) + '%'), h('span', {}, money(p.value, base())))),
+          h('div', { class: 'row total' }, h('span', { class: 'grow' }, ui.pie === 'expense' ? T('Всего расходов') : T('Всего доходов')), h('b', {}, money(parts.reduce((s, p) => s + p.value, 0), base()))))),
+      h('h3', {}, T('Операции по дням')), ...grouped(list)];
   },
   list() {
-    const list = inMonth().filter(t => !ui.filter || t.categoryId === ui.filter), out = [monthBar()];
-    if (ui.filter) out.push(h('button', { class: 'full on', onclick: () => go('list', { filter: null }) }, catOf(ui.filter).name + '  ×'));
-    let day = '';
-    for (const t of list) { if (t.date !== day) { day = t.date; out.push(h('div', { class: 'day' }, fmt(day, { weekday: 'short', day: 'numeric', month: 'long' }))); } out.push(opRow(t)); }
-    if (!list.length) out.push(h('div', { class: 'note' }, 'Операций нет.'));
-    return out;
-  },
-  add() {
-    // после синхронизации счета и категории другие: выбираем существующие
-    if (!accounts().some(a => a.id === draft.accountId)) draft.accountId = (accounts()[0] || {}).id;
-    if (!D.categories.some(c => c.id === draft.categoryId && c.type === draft.type)) draft.categoryId = (D.categories.find(c => c.type === draft.type) || {}).id;
-    const shown = h('div', { class: 'amount' }, (draft.amount || '0').replace('.', ',') + ' ' + money(0, curOf(draft.accountId)).slice(2));
-    const ok = h('button', { class: 'primary', disabled: !(+draft.amount > 0), onclick: () => {
-      D.transactions.push({ id: Core.uid(), type: draft.type, categoryId: draft.categoryId, amount: +draft.amount, currency: curOf(draft.accountId), accountId: draft.accountId, date: draft.date || today, note: draft.note.trim() });
-      save(); const date = draft.date || today; Object.assign(draft, { amount: '', note: '', date: today }); go('list', { anchor: date, filter: null });
-    } }, 'Записать');
-    const press = k => () => {
-      let a = draft.amount;
-      if (k === '⌫') a = a.slice(0, -1);
-      else if (k === ',') a = a.includes('.') ? a : (a || '0') + '.';
-      else if (!/\.\d\d$/.test(a) && a.replace(/\..*/, '').length < 9) a = a === '0' ? k : a + k;
-      draft.amount = a; shown.textContent = (a || '0').replace('.', ',') + ' ' + money(0, curOf(draft.accountId)).slice(2); ok.disabled = !(+a > 0);
+    const box = h('div');
+    const names = Object.fromEntries(D.categories.map(c => [c.id, c.name]));
+    const draw = () => {
+      const l = Core.filter(current(), { q: ui.q, type: ui.type, categoryId: ui.categoryId, accountId: ui.accountId, names });
+      if (ui.sort === 'amount') l.sort((a, b) => (Core.valueOf(D.settings, b) || 0) - (Core.valueOf(D.settings, a) || 0));
+      box.replaceChildren(...grouped(l));
     };
-    const type = (v, label) => h('button', { class: draft.type === v ? 'on' : '', onclick: () => { draft.type = v; draft.categoryId = D.categories.find(c => c.type === v).id; render(); } }, label);
-    return [h('div', { class: 'two' }, type('expense', 'Расход'), type('income', 'Доход')), shown,
-      h('div', { class: 'cats' }, D.categories.filter(c => c.type === draft.type).map(c => h('button', { class: draft.categoryId === c.id ? 'on' : '', onclick: () => { draft.categoryId = c.id; render(); } }, Icons.of(c, 26), c.name))),
-      h('div', { class: 'pad' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '0', '⌫'].map(k => h('button', { onclick: press(k) }, k))),
-      ok,
-      h('h2', {}, 'ПОДРОБНОСТИ'),
-      h('div', { class: 'two' }, accounts().map(a => h('button', { class: draft.accountId === a.id ? 'on' : '', onclick: () => { draft.accountId = a.id; render(); } }, a.name))),
-      h('div', { class: 'two', style: 'margin-top:6px' }, h('input', { type: 'date', 'aria-label': 'Дата', value: draft.date, onchange: e => draft.date = e.target.value }), h('input', { placeholder: 'Комментарий', value: draft.note, oninput: e => draft.note = e.target.value }))];
+    const pick = (key, list) => h('select', { onchange: e => { ui[key] = e.target.value; draw(); } }, options(list, ui[key]));
+    draw();
+    return [periodBar(), h('div', { class: 'bar' },
+      h('input', { placeholder: T('Поиск'), value: ui.q, oninput: e => { ui.q = e.target.value; draw(); } }),
+      pick('type', [['', T('Все типы')], ['expense', T('Расходы')], ['income', T('Доходы')]]),
+      pick('categoryId', [['', T('Все категории')], ...D.categories.map(c => [c.id, c.name + (c.type === 'income' ? T(' (доход)') : '')])]),
+      pick('accountId', [['', T('Все счета')], ...D.accounts.map(a => [a.id, a.name])]),
+      pick('sort', [['date', T('По дате')], ['amount', T('По сумме')]])), box];
+  },
+  compare() {
+    const of = m => D.transactions.filter(t => t.date.startsWith(m));
+    const A = Core.byCategory(D, of(ui.a), 'expense'), B = Core.byCategory(D, of(ui.b), 'expense');
+    const ids = [...new Set([...A, ...B].map(x => x.id))], val = (l, id) => (l.find(x => x.id === id) || { value: 0 }).value;
+    const diff = (a, b) => h('td', { class: a > b ? 'expense' : 'income' }, (a > b ? '+' : a < b ? '−' : '') + money(Math.abs(a - b), base()));
+    const pick = k => h('input', { type: 'month', value: ui[k], onchange: e => { if (e.target.value) { ui[k] = e.target.value; render(); } } });
+    const sum = l => l.reduce((s, x) => s + x.value, 0);
+    return [h('h3', {}, T('Доходы и расходы за 12 месяцев')), bars(Core.monthly(D, D.transactions, ui.a, 12)),
+      h('h3', {}, T('Расходы: месяц против месяца')), h('div', { class: 'bar' }, pick('a'), T('против'), pick('b')),
+      h('table', {}, h('tr', {}, [T('Категория'), monthName(ui.a), monthName(ui.b), T('Разница')].map(x => h('th', {}, x))),
+        ids.map(id => h('tr', {}, h('td', {}, catOf(id).name), h('td', {}, money(val(A, id), base())), h('td', {}, money(val(B, id), base())), diff(val(A, id), val(B, id)))),
+        h('tr', {}, h('td', {}, T('Итого')), h('td', {}, money(sum(A), base())), h('td', {}, money(sum(B), base())), diff(sum(A), sum(B))))];
+  },
+  recurring() {
+    const edit = r => {
+      const x = r || { type: 'expense', every: 'month', next: today(), accountId: D.accounts[0].id };
+      const name = h('input', { placeholder: T('Название'), value: x.name || '', required: true });
+      const type = h('select', {}, options([['expense', T('Расход')], ['income', T('Доход')]], x.type));
+      const amount = h('input', { placeholder: T('Сумма, {0}', base()), inputmode: 'decimal', value: x.amount || '' });
+      const cat = h('select'), fill = () => cat.replaceChildren(...options(D.categories.filter(c => c.type === type.value).map(c => [c.id, c.name]), x.categoryId));
+      type.onchange = fill; fill();
+      const every = h('select', {}, options([['day', T('Каждый день')], ['week', T('Каждую неделю')], ['month', T('Каждый месяц')], ['year', T('Каждый год')]], x.every));
+      const next = h('input', { type: 'date', value: x.next, required: true });
+      dialogForm(T('Регулярный платёж'), [name, type, amount, cat, every, next], async () => {
+        const v = Core.parseAmount(amount.value);
+        if (!v || v < 0) { amount.focus(); return false; }
+        const item = { ...x, id: x.id || Core.uid(), name: name.value.trim(), type: type.value, amount: v, currency: x.currency || base(), categoryId: cat.value, every: every.value, next: next.value, day: Core.fromISO(next.value).getDate() };
+        D.recurring = D.recurring.filter(y => y.id !== item.id).concat(item); await save();
+      }, r && h('button', { type: 'button', onclick: async () => { D.recurring = D.recurring.filter(y => y.id !== r.id); $('dialog').close(); await save(); } }, T('Удалить')));
+    };
+    const step = async (r, record) => {
+      if (record) D.transactions.push({ id: Core.uid(), date: r.next, type: r.type, amount: r.amount, currency: r.currency, categoryId: r.categoryId, accountId: r.accountId, note: r.name, tags: [] });
+      r.next = Core.nextDate(r.next, r.every, r.day); await save();
+    };
+    return [h('div', { class: 'bar' }, h('button', { onclick: () => edit() }, T('+ Регулярный платёж'))),
+      ...D.recurring.slice().sort((a, b) => a.next.localeCompare(b.next)).map(r => h('div', { class: 'row' },
+        h('span', { class: 'grow' }, r.name), h('span', { class: r.next <= today() ? 'expense' : 'mute' }, dayName(r.next)), h('span', {}, money(r.amount, r.currency)),
+        r.next <= today() ? [h('button', { onclick: () => step(r, true) }, T('Записать')), h('button', { onclick: () => step(r, false) }, T('Пропустить'))] : '',
+        h('button', { onclick: () => edit(r) }, '✎')))];
+  },
+  accounts() {
+    const list = D.transfers.slice().sort((a, b) => b.date.localeCompare(a.date));
+    return [accountCards(), h('div', { class: 'bar' }, h('button', { onclick: () => editTransfer() }, T('+ Перевод между счетами'))),
+      h('h3', {}, T('Переводы')), ...list.map(x => h('div', { class: 'row' }, h('span', { class: 'mute' }, x.date), h('span', { class: 'grow' }, `${accOf(x.from).name} → ${accOf(x.to).name}`), h('span', {}, money(x.amount, curOf(accOf(x.from))) + (curOf(accOf(x.from)) !== curOf(accOf(x.to)) ? ' → ' + money(x.toAmount, curOf(accOf(x.to))) : '')), h('button', { onclick: () => editTransfer(x) }, '✎')))];
   },
   goals() {
-    if (!D.goals.length) return h('div', { class: 'note' }, 'Цели появятся после синхронизации с ноутбуком.');
-    return D.goals.map(g => { const p = Core.progress(D, g);
-      return [h('h2', {}, g.name.toUpperCase()), h('div', { class: 'big' }, Math.round(p.share * 100) + '%'), h('div', { class: 'meter' }, Array.from({ length: 20 }, (_, i) => h('i', { class: i < Math.round(p.share * 20) ? 'f' : '' }))), h('div', { class: 'sub' }, money(p.saved) + ' из ' + money(g.target))]; });
+    return [h('div', { class: 'bar' }, h('button', { onclick: () => editGoal() }, T('+ Цель'))), ...D.goals.map(goalCard)];
   },
-  sync() { return syncScreen(); }
+  manage() {
+    const used = (key, id) => D.transactions.some(t => t[key] === id) || D.recurring.some(r => r[key] === id) || (key === 'accountId' && D.transfers.some(x => x.from === id || x.to === id));
+    const item = (list, x, key) => h('div', { class: 'row' },
+      key === 'categoryId' ? [h('button', { class: 'pick', title: T('Сменить значок'), onclick: () => pickIcon(x) }, Icons.of(x, 20)), h('input', { type: 'color', value: x.color, style: 'width:38px;padding:1px', onchange: e => { x.color = e.target.value; save(); } })] : '',
+      h('input', { class: 'grow', value: x.name, onchange: e => { if (e.target.value.trim()) { x.name = e.target.value.trim(); save(); } } }),
+      h('button', { title: used(key, x.id) ? T('Есть операции, удалить нельзя') : T('Удалить'), onclick: () => { if (used(key, x.id)) return alert(T('Здесь есть операции. Сначала перенесите их.')); if (key === 'accountId' && D.accounts.length === 1) return; list.splice(list.indexOf(x), 1); save(); } }, '×'));
+    const add = (list, make) => h('form', { class: 'bar', style: 'flex-direction:row;margin-top:8px', onsubmit: e => { e.preventDefault(); const n = e.target.elements.n.value.trim(); if (n) { list.push(make(n)); save(); } } }, h('input', { name: 'n', placeholder: T('Новое название'), style: 'width:auto' }), h('button', {}, '+'));
+    const cats = type => [D.categories.filter(c => c.type === type).map(c => item(D.categories, c, 'categoryId')), add(D.categories, n => ({ id: Core.uid(), name: n, type, color: Core.PALETTE[D.categories.length % Core.PALETTE.length] }))];
+    return [h('div', { class: 'split' }, h('div', {}, h('h3', {}, T('Расходы')), cats('expense')), h('div', {}, h('h3', {}, T('Доходы')), cats('income')),
+      h('div', {}, h('h3', {}, T('Счета')), D.accounts.map(a => item(D.accounts, a, 'accountId')), add(D.accounts, n => ({ id: Core.uid(), name: n, currency: base() }))))];
+  },
+  settings() {
+    const cur = h('select', { onchange: e => { D.settings.base = e.target.value; save(); } }, options([...new Set(['UAH', 'USD', 'EUR', 'PLN', 'GBP', base()])].map(c => [c, c]), base()));
+    const pass = h('input', { type: 'password', placeholder: state.hasPassword ? T('Новый пароль (пусто: убрать)') : T('Новый пароль') });
+    return [h('h3', {}, 'Мова / Язык'), h('div', { class: 'bar' }, [['uk', 'Українська'], ['ru', 'Русский']].map(([k, n]) => h('button', { class: I18n.get() === k ? 'on' : '', onclick: () => api.setLang(k) }, n))),
+      h('h3', {}, T('Перенос данных')), h('div', { class: 'bar' }, h('button', { onclick: importFile }, T('Загрузить копию с телефона / Excel / CSV')), h('button', { onclick: () => api.exportFile() }, T('Выгрузить всё в CSV'))),
+      h('div', { class: 'bar' }, h('button', { class: D.settings.countAdjust ? 'on' : '', onclick: () => { D.settings.countAdjust = !D.settings.countAdjust; save(); } }, T('Считать корректировки баланса в доходах и расходах'))),
+      h('h3', {}, T('Валюта')), h('div', { class: 'bar' }, cur, h('button', { onclick: () => updateRates(true) }, T('Обновить курсы НБУ')), h('span', { class: 'mute' }, rateLine() || T('курсы ещё не загружены'))),
+      h('p', { class: 'mute' }, T('Курс НБУ обновляется сам: при запуске и раз в час.') + (api.web ? T(' Ещё он приходит с ноутбука при синхронизации.') : '')),
+      ...syncSection(),
+      h('h3', {}, T('Пароль')), h('div', { class: 'bar' }, pass, h('button', { onclick: async () => { await api.setPassword(pass.value); await refresh(); alert(state.hasPassword ? (api.web ? T('Пароль установлен. Он закрывает вход, но не шифрует данные в памяти телефона.') : T('Пароль установлен. Он закрывает вход, но не шифрует файл на диске.')) : T('Пароль убран.')); } }, T('Применить'))),
+      api.web ? h('p', { class: 'mute' }, T('Виджет на экране iPhone для такого приложения сделать нельзя.')) : [h('h3', {}, 'Windows'), h('div', { class: 'bar' }, h('button', { class: state.autostart ? 'on' : '', onclick: async () => { await api.autostart(!state.autostart); await refresh(); } }, T('Виджет при включении ноутбука')), h('button', { onclick: async () => alert(await api.shortcut() ? T('Ярлык создан.') : T('Не получилось создать ярлык.')) }, T('Ярлык на рабочем столе')))]];
+  }
 };
+if (api.web) { PAGES.push(['add', T('Новая операция')]); pages.add = () => quickAdd(); }
 
-function render() {
-  const view = $('#view'), top = view.scrollTop;
-  view.replaceChildren(h('div', {}, screens[ui.tab]()));
-  view.scrollTop = top;
-  $('#nav').replaceChildren(...[['home', 'Обзор'], ['list', 'Операции'], ['add', '+'], ['goals', 'Цели'], ['sync', 'Синхр.']].map(([id, label]) =>
-    h('button', { class: (id === 'add' ? 'add ' : '') + (ui.tab === id && id !== 'add' ? 'on' : ''), 'aria-label': id === 'add' ? 'Добавить' : label, onclick: () => go(id, { filter: null }) }, label)));
+async function importFile() {
+  const r = await api.pickImport();
+  if (!r) return;
+  if (r.error) return alert(T('Не удалось прочитать файл: {0}', r.error));
+  const p = r.report;
+  const unread = p.sheets.filter(s => !s.ok).map(s => s.sheet);
+  dialogForm(T('Проверьте перед загрузкой'), [
+    h('p', {}, r.name),
+    h('p', {}, T('Новых операций: {0}', p.added) + (p.from ? T(' (с {0} по {1})', p.from, p.to) : '')),
+    h('p', {}, T('Уже были: {0}. Не разобрано строк: {1}.', p.duplicates, p.bad)),
+    p.transfers ? h('p', {}, T('Переводов: {0}', p.transfers)) : '',
+    p.updated || p.removed ? h('p', {}, T('Изменено: {0}, удалено: {1}', p.updated, p.removed)) : '',
+    p.mismatched && p.mismatched.length ? h('p', { class: 'expense' }, T('Остатки не совпадают с телефоном: {0}', p.mismatched.join(', '))) : '',
+    p.newCategories.length ? h('p', {}, T('Новые категории: {0}', p.newCategories.join(', '))) : '',
+    unread.length ? h('p', { class: 'expense' }, T('Не распознаны листы: {0}', unread.join(', '))) : ''
+  ], async () => { if (p.added || p.transfers || p.updated || p.removed) { ui.kind = 'all'; ui.page = 'home'; await api.applyImport(); await refresh(); } });
 }
-const start = data => { if (data && data.ui) { ui = data.ui; draft = data.draft; } render(); };
-window.claude?.hot?.snapshot(() => ({ ui, draft }));
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+function rateLine() {
+  const used = [...new Set(D.accounts.map(a => a.currency || base()))].filter(c => c !== base() && D.settings.rates[c]);
+  if (!used.length || !D.settings.ratesDate) return '';
+  return used.map(c => `1 ${c} = ${D.settings.rates[c].toFixed(2).replace('.', ',')}`).join(' · ') + ` // НБУ ${D.settings.ratesDate.split('-').reverse().join('.')}`;
+}
+async function updateRates(loud) {
+  const r = await api.rates();
+  if (!r) return loud && alert(T('Не получилось получить курсы. Проверьте интернет.'));
+  D.settings.rates = r.rates; D.settings.ratesDate = r.date; await save();
+}
+function sideAccounts() {
+  const b = Core.balances(D);
+  return h('div', { class: 'side' }, h('h3', {}, T('Счета')), D.accounts.filter(a => !a.archived || b[a.id]).map(a =>
+    tip(h('div', { class: 'acc' + (ui.page === 'list' && ui.accountId === a.id ? ' on' : ''), onclick: () => { Object.assign(ui, { page: 'list', accountId: a.id, kind: 'all' }); render(); } }, h('span', {}, a.name), h('span', {}, money(b[a.id], curOf(a)))),
+      () => [a.name, [T('Остаток'), money(b[a.id], curOf(a))], [T('Операций'), D.transactions.filter(t => t.accountId === a.id).length]])));
+}
+function render() {
+  if (api.web) phoneNav(); else $('nav').replaceChildren(h('h1', {}, 'LEDGER'), ...PAGES.map(([id, name]) => h('button', { class: ui.page === id ? 'on' : '', onclick: () => { ui.page = id; render(); } }, name + (id === 'recurring' && Core.due(D, today()).length ? ` (${Core.due(D, today()).length})` : ''))),
+    sideAccounts(),
+    syncInfo ? h('button', { style: 'margin-top:auto', disabled: syncBusy, onclick: () => runSync() }, T('⇄ Синхронизировать')) : '',
+    h('button', { style: (syncInfo ? '' : 'margin-top:auto;') + 'border-color:var(--ink)', onclick: () => editTx() }, T('+ Операция')));
+  tipBox.style.display = 'none';
+  const main = $('main'), scroll = main.dataset.page === ui.page ? main.scrollTop : 0;
+  main.replaceChildren(h('h2', {}, PAGES.find(p => p[0] === ui.page)[1]), ...pages[ui.page]().flat());
+  main.dataset.page = ui.page; main.scrollTop = scroll;
+}
+let syncInfo = null, syncNote = '', syncBusy = false, syncAsk = null;
+async function runSync(cfg) {
+  syncBusy = true; syncNote = T('Обмен…'); render();
+  const r = await api.sync(cfg);
+  syncBusy = false; syncNote = r.message;
+  syncAsk = r.ask ? { cfg, count: r.ask } : null;
+  if (syncAsk) ui.page = 'settings';
+  await refresh();
+  if (!r.ok && r.message && ui.page !== 'settings') alert(r.message);
+}
+function syncSection() {
+  const owner = h('input', { placeholder: T('Логин GitHub'), value: syncInfo ? syncInfo.owner : api.owner || '' });
+  const repo = h('input', { placeholder: T('Репозиторий'), value: syncInfo ? syncInfo.repo : 'ledger-sync' });
+  const token = h('input', { type: 'password', placeholder: T('Токен GitHub'), style: 'width:260px' });
+  const password = h('input', { type: 'password', placeholder: T('Пароль шифрования (от 8 знаков)'), style: 'width:260px' });
+  const connect = () => {
+    if (!owner.value.trim() || !token.value.trim() || password.value.length < 8) { syncNote = T('Заполните логин, токен и пароль не короче 8 знаков'); return render(); }
+    runSync({ owner: owner.value, repo: repo.value, token: token.value, password: password.value });
+  };
+  return [h('h3', {}, api.web ? T('Синхронизация с ноутбуком') : T('Синхронизация с телефоном')),
+    syncAsk ? [h('p', {}, T('На телефоне уже есть записи: {0}. Что с ними сделать?', syncAsk.count)),
+      h('div', { class: 'bar' }, h('button', { onclick: () => runSync({ ...syncAsk.cfg, keep: false }) }, T('Это пробные: взять только данные ноутбука')), h('button', { onclick: () => runSync({ ...syncAsk.cfg, keep: true }) }, T('Настоящие: добавить их к данным ноутбука')))] : '',
+    syncInfo ? h('div', { class: 'bar' }, h('button', { disabled: syncBusy, onclick: () => runSync() }, T('⇄ Синхронизировать')), h('span', { class: 'mute' }, syncInfo.last ? T('последний обмен {0}', new Date(syncInfo.last).toLocaleString(LOCALE)) : '')) : '',
+    h('div', { class: 'bar' }, owner, repo), h('div', { class: 'bar' }, token, password, h('button', { disabled: syncBusy, onclick: connect }, syncInfo ? T('Заменить настройки') : T('Подключить'))),
+    h('p', { class: 'mute' }, syncNote),
+    api.web && syncInfo ? h('div', { class: 'bar' }, h('button', { onclick: async () => { await api.forget(); syncNote = T('Отключено. Записи на телефоне остались.'); await refresh(); } }, T('Отключить и ввести токен заново'))) : ''];
+}
+async function refresh() {
+  state = await api.load();
+  if (state.locked) { $('nav').replaceChildren(); return lockScreen($('main')); }
+  syncInfo = await api.syncStatus();
+  D = state.data; D.transfers ||= []; D.gone ||= []; D.goals ||= []; render();
+}
+api.onChanged(refresh);
+refresh();
+
 </script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');</script>
 </body>
