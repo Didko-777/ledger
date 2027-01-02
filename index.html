@@ -154,6 +154,47 @@ form .cb-pct input,.cb-pct input{width:66px}
 .cb-acc button.cb-plus{flex:0 0 36px;padding:2px}
 .cb-new.bank{flex:1 1 100%}form .cb-new input{width:auto}
 .cb-acc button.cb-add{flex:0 0 auto;padding:2px 10px}
+
+/* компактная лента: дата слева, только у первой операции дня */
+.row.tx{flex-wrap:nowrap;border-bottom:0}
+.row.tx.first{border-top:1px solid var(--line)}
+.row.tx time{flex:0 0 30px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.row.tx time b{font-weight:400;font-size:17px}.row.tx time i{font-style:normal;font-size:10px;color:var(--mute)}
+.row.tx:hover time i{color:inherit}
+.row.tx>span:last-of-type{white-space:nowrap}
+/* календарь месяца */
+.views{margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:8px;max-width:620px}
+.cal .wd{text-align:center;font-size:11px;color:var(--mute);text-transform:uppercase}
+main .cal button.cell{min-height:52px;padding:3px 0;display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.2;overflow:hidden;border:1px solid var(--line);background:color-mix(in srgb,var(--red) var(--heat,0%),transparent);color:var(--ink)}
+:root[data-style] main .cal button.cell:hover:not(.on):not(.q-save){background:color-mix(in srgb,var(--red) var(--heat,0%),transparent);color:var(--ink);border-color:var(--ink)}
+main .cal button.cell::before{content:none}
+main .cal button.cell b{font-weight:400;font-size:13px}
+main .cal button.cell small{font-size:10px;letter-spacing:0;color:var(--ink);white-space:nowrap}
+main .cal button.cell small.income{color:var(--green)}
+main .cal button.cell.now{border:2px solid var(--ink)}
+:root main .cal button.cell.on,:root[data-style] main .cal button.cell.on:hover:not(.q-save){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main .cal button.cell.on small{color:var(--paper)}
+/* бои с тратами */
+.bills{display:flex;flex-direction:column;gap:6px;max-width:620px;margin-bottom:8px}
+.bills button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;text-align:left;padding:8px 10px}
+.bills button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bills button strong{font-weight:400;white-space:nowrap}
+.bills button small{grid-column:1/-1;font-size:12px;opacity:.75}
+.bills button.done{opacity:.6}
+.own>*{flex:1 1 90px;min-width:0}
+#arena{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);padding:calc(env(safe-area-inset-top) + 6px) 8px calc(env(safe-area-inset-bottom) + 6px);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.arena-bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+.arena-bar small{flex:1;font-size:11px;color:var(--mute)}
+.arena-close{margin-left:auto}
+.arena-stage{position:relative;flex:1;min-height:0}
+.arena-stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.arena-dash{flex:none;min-width:110px;min-height:52px;touch-action:manipulation}
+.arena-over{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,92%);display:flex;flex-direction:column;gap:10px;text-align:center;background:var(--paper2);border:1px solid var(--ink);border-radius:8px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.arena-over[hidden]{display:none}
+.arena-over>b{font-weight:400;font-size:18px;letter-spacing:.08em;text-transform:uppercase}
+.arena-over .chips{display:flex;gap:6px;justify-content:center}
+.arena-over button{min-height:40px}
 /* поверх ui/style.css: раскладка для телефона */
 body.full{flex-direction:column;height:100vh;height:100dvh}
 header{flex:none;display:flex;align-items:center;gap:10px;background:var(--bar);color:var(--bar-ink);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;min-height:52px}
@@ -408,7 +449,9 @@ main:has(.q-pad)>h2{display:none}
     'Автомобиль': 'Автомобіль', 'Топливо': 'Пальне', 'Такси': 'Таксі', 'Поезд': 'Потяг', 'Авиабилеты': 'Авіаквитки', 'Велосипед': 'Велосипед', 'Самокат': 'Самокат', 'Парковка': 'Паркування', 'Автосервис': 'Автосервіс', 'Билеты': 'Квитки', 'Паром и вода': 'Пором і вода',
     'Лекарства': 'Ліки', 'Стоматолог': 'Стоматолог', 'Врач': 'Лікар', 'Оптика': 'Оптика', 'Спорт': 'Спорт', 'Игры с мячом': 'Ігри з м’ячем', 'Красота': 'Краса', 'Косметика': 'Косметика', 'Гигиена': 'Гігієна', 'Обувь': 'Взуття', 'Покупки': 'Покупки', 'Аксессуары': 'Аксесуари', 'Украшения': 'Прикраси',
     'Праздник': 'Свято', 'Донат и благотворительность': 'Донат і благодійність', 'Семья': 'Сім’я', 'Дети': 'Діти', 'Игрушки': 'Іграшки', 'Животные': 'Тварини', 'Образование': 'Освіта', 'Курсы': 'Курси', 'Канцелярия': 'Канцелярія', 'Подписки на издания': 'Передплата видань', 'Игры': 'Ігри', 'Музыка': 'Музика', 'Кино': 'Кіно', 'Театр и концерты': 'Театр і концерти', 'Хобби': 'Хобі', 'Досуг': 'Дозвілля', 'Путешествия': 'Подорожі', 'Отель': 'Готель', 'Отдых на море': 'Відпочинок на морі', 'Природа': 'Природа',
-    'Компьютер': 'Комп’ютер', 'Гаджеты': 'Гаджети', 'Сервисы и подписки': 'Сервіси та підписки', 'Кошелёк': 'Гаманець', 'Накопления': 'Заощадження', 'Проценты и комиссии': 'Відсотки та комісії', 'Банк и рассрочка': 'Банк і розстрочка', 'Кредит': 'Кредит', 'Инвестиции': 'Інвестиції', 'Налоги': 'Податки', 'Страховка': 'Страхування', 'Космос и разное': 'Космос і різне', 'Важное': 'Важливе'
+    'Компьютер': 'Комп’ютер', 'Гаджеты': 'Гаджети', 'Сервисы и подписки': 'Сервіси та підписки', 'Кошелёк': 'Гаманець', 'Накопления': 'Заощадження', 'Проценты и комиссии': 'Відсотки та комісії', 'Банк и рассрочка': 'Банк і розстрочка', 'Кредит': 'Кредит', 'Инвестиции': 'Інвестиції', 'Налоги': 'Податки', 'Страховка': 'Страхування', 'Космос и разное': 'Космос і різне', 'Важное': 'Важливе',
+    // календарь и бои с тратами
+    'Язык': 'Мова', 'Бои': 'Бої', 'Расходы за месяц': 'Витрати за місяць', 'Нажмите на день, чтобы увидеть его операции.': 'Натисніть на день, щоб побачити його операції.', 'кешбэк +{0}': 'кешбек +{0}', 'Лента': 'Стрічка', 'Календарь': 'Календар', 'Начать': 'Почати', 'К списку': 'До списку', 'Трата победила': 'Витрата перемогла', 'Попробуйте ещё раз.': 'Спробуйте ще раз.', 'Повторить': 'Повторити', 'Вас выбросило': 'Вас викинуло', 'Кешбэк {0} бил за вас.': 'Кешбек {0} бив за вас.', 'Трата побеждена': 'Витрату переможено', '{0} за {1} с.': '{0} за {1} с.', 'Дальше: {0}': 'Далі: {0}', 'Сейф взломан': 'Сейф зламано', 'Кредит повержен. Долг месяца закрыт.': 'Кредит переможено. Борг місяця закрито.', 'Сначала': 'Спочатку', 'Замок открыт': 'Замок відкрито', 'Дальше': 'Далі', 'КРЕДИТ': 'КРЕДИТ', 'Бой с тратой': 'Бій з витратою', 'кешбэк: урон ×{0}': 'кешбек: шкода ×{0}', 'Звук: нет': 'Звук: вимк.', 'Звук: да': 'Звук: увімк.', 'Левый палец двигает, правый целится. На компьютере: WASD, мышь, пробел.': 'Лівий палець рухає, правий цілиться. На комп’ютері: WASD, миша, пробіл.', 'Рывок': 'Ривок', 'Против кого сражаемся?': 'Проти кого б’ємося?', 'кешбэк {0}% → урон ×{1}': 'кешбек {0}% → шкода ×{1}', 'без кешбэка': 'без кешбеку', 'Пока расходов нет: запишите первый, и он станет боссом.': 'Поки витрат немає: запишіть першу, і вона стане босом.', 'Своя трата': 'Своя витрата', 'Бой': 'Бій', 'Уровни сейфа 1–5': 'Рівні сейфа 1–5', 'Уничтожьте замок сейфа. Комиссии лезут напролом.': 'Знищіть замок сейфа. Комісії лізуть напролом.', 'Супермаркет': 'Супермаркет', 'Между полками поджидают импульсивные покупки. Сначала ключ, потом замок.': 'Між полицями чатують імпульсивні покупки. Спершу ключ, потім замок.', 'Подписки': 'Підписки', 'Подписки крутятся сами и не останавливаются, пока их не выключить.': 'Підписки крутяться самі й не зупиняються, доки їх не вимкнути.', 'Трубы, банкоматы и два ключа.': 'Труби, банкомати та два ключі.', 'Главный долг месяца. Прячьтесь за колоннами.': 'Головний борг місяця. Ховайтеся за колонами.'
   };
   let lang = 'uk';
   try { lang = (root.api && root.api.lang) || localStorage.getItem('ledger-lang') || 'uk'; } catch {}
@@ -1509,11 +1552,11 @@ window.api = (() => {
 </script>
 <script>
 // То, что есть только на телефоне: нижнее меню, шапка и быстрый ввод с крупными клавишами.
-const MORE = ['compare', 'recurring', 'goals', 'manage', 'settings'];
+const MORE = ['compare', 'recurring', 'fights', 'goals', 'manage', 'settings'];
 function phoneNav() {
   const go = page => () => { if (page === 'list') Object.assign(ui, { categoryId: '', accountId: '' }); ui.page = page; $('main').scrollTop = 0; render(); };
   const due = Core.due(D, today()).length;
-  $('header').replaceChildren(h('b', {}, 'LEDGER'), h('small', {}, window.LEDGER_DEMO ? T('ПРЕВЬЮ // ДАННЫЕ ВЫДУМАНЫ') : 'v0.4'),
+  $('header').replaceChildren(h('b', {}, 'LEDGER'), h('small', {}, window.LEDGER_DEMO ? T('ПРЕВЬЮ // ДАННЫЕ ВЫДУМАНЫ') : 'v0.5'),
     syncInfo ? h('button', { disabled: syncBusy, onclick: () => runSync() }, syncBusy ? T('Обмен…') : T('⇄ Синхр.')) : '');
   const item = (page, name) => h('button', { class: ui.page === page ? 'on' : '', onclick: go(page) }, name);
   $('nav').replaceChildren(item('home', T('Обзор')), item('list', T('Операции')),
@@ -1547,7 +1590,7 @@ function quickAdd() {
     D.transactions.push(added);
     if (added.type === 'expense') { const chosen = cb(); Core.setCashback(D, added, chosen); cashbackRemember(accOf(added.accountId), added.categoryId, chosen); }
     Object.assign(draft, { amount: '', note: '', date: '', cb: null });
-    Object.assign(ui, { page: 'list', kind: 'month', anchor: date, q: '', type: '', categoryId: '', accountId: '', sort: 'date' });
+    Object.assign(ui, { page: 'list', kind: 'month', anchor: date, day: date, q: '', type: '', categoryId: '', accountId: '', sort: 'date' });
     await save();
   } }, label());
   const press = k => () => {
@@ -1653,10 +1696,412 @@ document.addEventListener('click', () => { if (window.api && api.web) hideTip();
 
 </script>
 <script>
-const PAGES = [['home', T('Обзор')], ['list', T('Операции')], ['compare', T('Сравнение')], ['recurring', T('Платежи')], ['accounts', T('Счета')], ['goals', T('Цели')], ['manage', T('Категории')], ['settings', T('Настройки')]];
+// «Бои с тратами»: каждый расход — босс, кешбэк добавляет урон. Своя игра; цвета берёт из темы программы.
+const Arena = (() => {
+const W = 400, H = 560;
+const R = (x, y, w, h) => ({ x, y, w, h });
+const C = {};
+let canvas = null, ctx = null, over = null, root = null;
+
+const LEVELS_RAW = [
+  ['Кошелёк', 'Уничтожьте замок сейфа. Комиссии лезут напролом.'],
+  ['Супермаркет', 'Между полками поджидают импульсивные покупки. Сначала ключ, потом замок.'],
+  ['Подписки', 'Подписки крутятся сами и не останавливаются, пока их не выключить.'],
+  ['Коммуналка', 'Трубы, банкоматы и два ключа.'],
+  ['Кредит', 'Главный долг месяца. Прячьтесь за колоннами.']
+];
+const LEVELS = [
+  { get name() { return T(LEVELS_RAW[0][0]); }, get text() { return T(LEVELS_RAW[0][1]); }, walls: [R(70, 270, 90, 22), R(240, 270, 90, 22)], stacks: [], foes: [['fee', 90, 170], ['fee', 310, 170], ['core', 200, 80]] },
+  { get name() { return T(LEVELS_RAW[1][0]); }, get text() { return T(LEVELS_RAW[1][1]); }, walls: [R(40, 180, 120, 20), R(240, 180, 120, 20), R(40, 330, 120, 20), R(240, 330, 120, 20)], stacks: [[170, 250], [200, 250], [230, 250]], foes: [['bag', 60, 120], ['bag', 340, 120], ['bag', 200, 150], ['fee', 60, 270], ['key', 340, 270], ['core', 200, 70]] },
+  { get name() { return T(LEVELS_RAW[2][0]); }, get text() { return T(LEVELS_RAW[2][1]); }, walls: [R(90, 190, 30, 30), R(280, 190, 30, 30), R(90, 350, 30, 30), R(280, 350, 30, 30)], stacks: [[170, 320], [230, 320]], foes: [['sub', 70, 130], ['sub', 330, 130], ['sub', 200, 250], ['key', 45, 280], ['key', 355, 280], ['core', 200, 70]] },
+  { get name() { return T(LEVELS_RAW[3][0]); }, get text() { return T(LEVELS_RAW[3][1]); }, walls: [R(0, 170, 150, 18), R(250, 170, 150, 18), R(100, 290, 200, 18), R(0, 400, 120, 18), R(280, 400, 120, 18), R(190, 60, 18, 0)], stacks: [[170, 180], [200, 180], [230, 180]], foes: [['atm', 60, 100], ['atm', 340, 100], ['atm', 200, 240], ['fee', 40, 340], ['fee', 360, 340], ['key', 40, 230], ['key', 360, 230], ['core', 200, 60]] },
+  { get name() { return T(LEVELS_RAW[4][0]); }, get text() { return T(LEVELS_RAW[4][1]); }, walls: [R(70, 320, 46, 24), R(284, 320, 46, 24), R(177, 250, 46, 20)], stacks: [[60, 440], [340, 440]], foes: [['boss', 200, 110]] }
+];
+const KIND = { exp: { hp: 50, r: 32 }, fee: { hp: 3, r: 13 }, bag: { hp: 5, r: 15 }, sub: { hp: 12, r: 17 }, atm: { hp: 9, r: 17 }, key: { hp: 12, r: 15 }, core: { hp: 34, r: 24 }, boss: { hp: 150, r: 40 } };
+
+let S = null, level = 0, running = false, last = 0, muted = false, audio = null;
+let view = { k: 1, ox: 0, oy: 0 }, frame = 0;
+const keys = {}, mouse = { x: 200, y: 0, down: false };
+const sticks = { move: null, aim: null };
+
+function beep(f, t = .05, type = 'square', vol = .04) {
+  if (muted || !audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.value = f; g.gain.value = vol;
+  g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + t);
+  o.connect(g); g.connect(audio.destination); o.start(); o.stop(audio.currentTime + t);
+}
+
+function size() {
+  const r = canvas.getBoundingClientRect(), d = devicePixelRatio || 1;
+  if (!r.width) return;
+  canvas.width = r.width * d; canvas.height = r.height * d;
+  const k = Math.min(r.width / W, r.height / H);
+  view = { k, ox: (r.width - W * k) / 2, oy: (r.height - H * k) / 2, d, cw: r.width, ch: r.height };
+}
+
+function load(n) {
+  level = n;
+  const L = LEVELS[n];
+  S = {
+    p: { x: 200, y: 500, r: 10, hp: 4, inv: 1.2, dash: 0, cd: 0, shoot: 0, a: -Math.PI / 2, vx: 0, vy: -1 },
+    walls: L.walls.filter(w => w.h > 0), stacks: L.stacks.map(([x, y]) => ({ x: x - 13, y: y - 13, w: 26, h: 26, hp: 6 })),
+    foes: L.foes.map(([type, x, y], i) => ({ type, x, y, ...KIND[type], max: KIND[type].hp, t: 1.4 + i * .37, a: 0, vx: 0, vy: 0, hit: 0 })),
+    shots: [], orbs: [], bits: [], time: 0, shake: 0, dmg: 1, fight: null
+  };
+}
+
+const fmt = n => money(Math.round(n * 100) / 100, base());
+const comma = n => String(Math.round(n * 100) / 100).replace('.', ',');
+const BEATEN = 'ledger-beaten';
+const beaten = () => { try { return new Set(JSON.parse(localStorage.getItem(BEATEN)) || []); } catch { return new Set(); } };
+const beat = id => { try { localStorage.setItem(BEATEN, JSON.stringify([...beaten().add(id)].slice(-300))); } catch {} };
+
+// какой босс достаётся категории — по её значку
+const SHAPES = { cafe: ['coffee', 'glass', 'beer', 'food', 'burger', 'pizza', 'bowl', 'cake', 'icecream', 'candy', 'delivery'], shop: ['basket', 'bread', 'apple', 'carrot', 'meat', 'fish', 'milk', 'egg', 'water'],
+  ride: ['bus', 'taxi', 'train', 'plane', 'car', 'fuel', 'bike', 'scooter', 'parking'], home: ['home', 'rent', 'bulb', 'gas', 'tap', 'heat', 'trash', 'wifi', 'phone'], gift: ['gift', 'party'], fun: ['leisure', 'cinema', 'game', 'music'] };
+const shapeOf = c => { const key = c.icon || Icons.guess(c.name); return Object.keys(SHAPES).find(k => SHAPES[k].includes(key)) || 'other'; };
+const dmgOf = pct => 1 + Math.min(1, pct * .25);
+
+// последние настоящие расходы (без корректировок баланса)
+function bills() {
+  return D.transactions.filter(t => t.type === 'expense' && D.categories.some(c => c.id === t.categoryId))
+    .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15).map(t => {
+      const c = catOf(t.categoryId), cash = Core.cashbackFor(D, t.id), inBase = v => Core.convert(D.settings, v, t.currency, base()) || v;
+      return { id: t.id, cat: c.name, shape: shapeOf(c), note: t.note, date: t.date, sum: inBase(t.amount), cb: cash ? cash.amount / t.amount * 100 : 0, back: cash ? inBase(cash.amount) : 0 };
+    });
+}
+
+function fight(e) {
+  open(); load(0);
+  S.fight = e; S.dmg = dmgOf(e.cb);
+  S.walls = [R(70, 330, 60, 22), R(270, 330, 60, 22)]; S.stacks = [];
+  const hp = Math.round(Math.min(260, 18 + Math.sqrt(e.sum) * 3));
+  S.foes = [{ type: 'exp', kind: e.shape, x: 200, y: 120, r: 32, hp, max: hp, t: 1.4, a: 0, vx: 0, vy: 0, hit: 0, k: 0 }];
+  play();
+}
+const intro = n => { open(); load(n); draw(); card(`${n + 1}. ${LEVELS[n].name}`, LEVELS[n].text, T('Начать'), play, true); };
+
+function card(title, text, button, go, levels) {
+  over.hidden = false; running = false;
+  over.replaceChildren(h('b', {}, title), h('p', {}, text), h('button', { type: 'button', class: 'main', onclick: go }, button),
+    levels ? h('div', { class: 'chips' }, LEVELS.map((l, i) => h('button', { type: 'button', 'aria-label': l.name, onclick: () => intro(i) }, String(i + 1)))) : '',
+    go === close ? '' : h('button', { type: 'button', onclick: close }, T('К списку')));
+}
+function play() {
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch {}
+  size(); over.hidden = true; running = true; last = performance.now(); sticks.move = sticks.aim = null; mouse.down = false;
+  cancelAnimationFrame(frame); frame = requestAnimationFrame(loop);
+}
+const burst = (x, y, color, n, speed = 160) => { for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = Math.random() * speed; S.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: .25 + Math.random() * .3, color }); } };
+const inRect = (x, y, w, r = 0) => x > w.x - r && x < w.x + w.w + r && y > w.y - r && y < w.y + w.h + r;
+function push(o) {
+  for (const w of S.walls.concat(S.stacks)) {
+    const cx = Math.max(w.x, Math.min(o.x, w.x + w.w)), cy = Math.max(w.y, Math.min(o.y, w.y + w.h)), dx = o.x - cx, dy = o.y - cy, d = Math.hypot(dx, dy);
+    if (d >= o.r) continue;
+    if (d > 0) { o.x = cx + dx / d * o.r; o.y = cy + dy / d * o.r; }
+    else o.y = o.y < w.y + w.h / 2 ? w.y - o.r : w.y + w.h + o.r;
+  }
+  o.x = Math.max(o.r + 4, Math.min(W - o.r - 4, o.x)); o.y = Math.max(o.r + 4, Math.min(H - o.r - 4, o.y));
+}
+const orb = (x, y, a, v) => { if (S.orbs.length < 260) S.orbs.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v }); };
+const ring = (f, n, v, turn = 0) => { for (let i = 0; i < n; i++) orb(f.x, f.y, turn + i * Math.PI * 2 / n, v); };
+const shielded = () => S.foes.some(f => f.type === 'key');
+
+function dash() {
+  const p = S && S.p;
+  if (!running || p.cd > 0) return;
+  p.dash = .16; p.cd = .9; p.inv = Math.max(p.inv, .3); burst(p.x, p.y, C.ink, 10); beep(520, .08, 'sawtooth');
+}
+
+function step(dt) {
+  const p = S.p;
+  S.time += dt; S.shake = Math.max(0, S.shake - dt);
+  // движение
+  let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0), my = (keys.KeyS || keys.ArrowDown ? 1 : 0) - (keys.KeyW || keys.ArrowUp ? 1 : 0);
+  if (sticks.move) { const s = sticks.move, dx = s.x - s.sx, dy = s.y - s.sy, d = Math.hypot(dx, dy); if (d > 5) { const m = Math.min(1, d / 40); mx = dx / d * m; my = dy / d * m; } }
+  const len = Math.hypot(mx, my);
+  if (len > 1) { mx /= len; my /= len; }
+  if (len > .1) { p.vx = mx / Math.min(1, len); p.vy = my / Math.min(1, len); }
+  p.inv -= dt; p.cd -= dt;
+  if (p.dash > 0) { p.dash -= dt; p.x += p.vx * 620 * dt; p.y += p.vy * 620 * dt; } else { p.x += mx * 170 * dt; p.y += my * 170 * dt; }
+  push(p);
+  // прицел: палец справа или мышь, иначе ближайший враг
+  let aim = null;
+  if (sticks.aim && Math.hypot(sticks.aim.x - sticks.aim.sx, sticks.aim.y - sticks.aim.sy) > 8) aim = Math.atan2(sticks.aim.y - sticks.aim.sy, sticks.aim.x - sticks.aim.sx);
+  else if (mouse.down) aim = Math.atan2(mouse.y - p.y, mouse.x - p.x);
+  else {
+    const open = S.foes.filter(f => !(f.type === 'core' && shielded()));
+    const near = open.sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    if (near) aim = Math.atan2(near.y - p.y, near.x - p.x);
+  }
+  if (aim !== null) p.a = aim;
+  if ((p.shoot -= dt) <= 0 && aim !== null) { p.shoot = .13; S.shots.push({ x: p.x, y: p.y, vx: Math.cos(p.a) * 560, vy: Math.sin(p.a) * 560 }); beep(880, .03, 'triangle', .02); }
+  // враги
+  for (const f of S.foes.slice()) {
+    f.hit -= dt; f.t -= dt; f.a += dt;
+    const to = Math.atan2(p.y - f.y, p.x - f.x);
+    if (f.type === 'fee') { f.x += Math.cos(to) * 52 * dt; f.y += Math.sin(to) * 52 * dt; push(f); if (f.t <= 0) { f.t = 2.6; orb(f.x, f.y, to, 120); } }
+    if (f.type === 'bag') {
+      if (f.t <= 0) { f.t = 2.4; f.vx = Math.cos(to) * 290; f.vy = Math.sin(to) * 290; beep(180, .1, 'sawtooth', .025); }
+      f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= Math.pow(.12, dt); f.vy *= Math.pow(.12, dt); push(f);
+    }
+    if (f.type === 'sub' && f.t <= 0) { f.t = .24; ring(f, 3, 108, f.a * 1.5); }
+    if (f.type === 'atm' && f.t <= 0) { f.t = 2; for (const d of [-.34, -.17, 0, .17, .34]) orb(f.x, f.y, to + d, 145); }
+    if (f.type === 'core' && f.t <= 0) { f.t = shielded() ? 2.6 : 1.7; ring(f, 14, 95, f.a); }
+    if (f.type === 'exp') {
+      // у каждой категории свой характер; крупная трата и конец боя бьют чаще
+      const pace = (S.fight.sum > 1000 ? .85 : 1.15) * (f.hp < f.max * .35 ? .7 : 1), c = f.kind;
+      if (c === 'ride') { f.x = 200 + Math.sin(f.a * 1.7) * 140; f.y = 110; }
+      else if (c === 'shop') { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= Math.pow(.2, dt); f.vy *= Math.pow(.2, dt); if (f.y > 260) f.vy = -Math.abs(f.vy); push(f); }
+      else { f.x = 200 + Math.sin(f.a * .6) * 90; f.y = 125 + Math.sin(f.a * 1.2) * 35; }
+      if (f.t <= 0) {
+        f.k++;
+        if (c === 'cafe') { f.t = 1.5 * pace; ring(f, 10, 85, f.a); }
+        else if (c === 'shop') { f.t = 1.6 * pace; f.vx = Math.cos(to) * 260; f.vy = Math.sin(to) * 260; ring(f, 8, 100, f.k); }
+        else if (c === 'ride') { f.t = .42 * pace; orb(f.x, f.y, to, 165); }
+        else if (c === 'fun') { f.t = .2 * pace; ring(f, 3, 105, f.a * 2); }
+        else if (c === 'home') { f.t = 1.4 * pace; for (const d of [-.34, -.17, 0, .17, .34]) orb(f.x, f.y, to + d, 135); }
+        else if (c === 'gift') { f.t = 1.5 * pace; ring(f, 12, 95, f.a * 3); if (S.foes.length < 4 && f.k % 2) S.foes.push({ type: 'fee', x: f.x, y: f.y + 45, ...KIND.fee, max: 3, t: 1.6, a: 0, vx: 0, vy: 0, hit: 0 }); }
+        else { f.t = .9 * pace; for (const d of [-.22, 0, .22]) orb(f.x, f.y, to + d, 140); }
+      }
+    }
+    if (f.type === 'boss') {
+      f.x = 200 + Math.sin(f.a * .7) * 120; f.y = 120 + Math.sin(f.a * 1.4) * 40;
+      const phase = f.hp > 100 ? 1 : f.hp > 50 ? 2 : 3;
+      if (f.t <= 0) {
+        if (phase === 1) { f.t = 1.3; ring(f, 18, 105, f.a); }
+        if (phase === 2) { f.t = .13; ring(f, 3, 130, f.a * 2.4); }
+        if (phase === 3) { f.t = .8; ring(f, 12, 125, f.a * 3); for (const d of [-.2, 0, .2]) orb(f.x, f.y, to + d, 190); if (S.foes.length < 4 && Math.random() < .35) S.foes.push({ type: 'fee', x: f.x, y: f.y + 50, ...KIND.fee, max: 3, t: 1.5, a: 0, vx: 0, vy: 0, hit: 0 }); }
+      }
+    }
+    const gap = Math.hypot(f.x - p.x, f.y - p.y);
+    if (p.inv <= 0 && gap < f.r + p.r - 3) hurt();
+    // мелкие враги не залезают внутрь игрока
+    if ((f.type === 'fee' || f.type === 'bag') && gap < f.r + p.r) { const a = Math.atan2(f.y - p.y, f.x - p.x); f.x = p.x + Math.cos(a) * (f.r + p.r); f.y = p.y + Math.sin(a) * (f.r + p.r); push(f); }
+  }
+  // пули игрока
+  for (const s of S.shots) {
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    if (s.x < 0 || s.x > W || s.y < 0 || s.y > H || S.walls.some(w => inRect(s.x, s.y, w))) { s.dead = true; continue; }
+    const st = S.stacks.find(w => inRect(s.x, s.y, w));
+    if (st) { s.dead = true; st.hp--; burst(s.x, s.y, C.gold, 4); if (!st.hp) { burst(st.x + 13, st.y + 13, C.gold, 24); S.stacks = S.stacks.filter(x => x !== st); beep(300, .1); } continue; }
+    const f = S.foes.find(f => Math.hypot(f.x - s.x, f.y - s.y) < f.r + 3);
+    if (!f) continue;
+    s.dead = true;
+    if (f.type === 'core' && shielded()) { burst(s.x, s.y, C.ink, 3); continue; }
+    f.hp -= S.dmg; f.hit = .07; burst(s.x, s.y, C.ink, 3); beep(240, .03, 'square', .02);
+    if (f.hp <= 0) {
+      S.foes = S.foes.filter(x => x !== f); burst(f.x, f.y, f.type === 'key' ? C.ink : C.red, f.r * 2.5, 240); S.shake = .18; beep(110, .25, 'sawtooth', .06);
+      if (f.type === 'core' || f.type === 'boss' || f.type === 'exp') return win();
+    }
+  }
+  S.shots = S.shots.filter(s => !s.dead);
+  // пули врагов
+  for (const o of S.orbs) {
+    o.x += o.vx * dt; o.y += o.vy * dt;
+    if (o.x < 0 || o.x > W || o.y < 0 || o.y > H || S.walls.concat(S.stacks).some(w => inRect(o.x, o.y, w))) o.dead = true;
+    else if (p.inv <= 0 && Math.hypot(o.x - p.x, o.y - p.y) < p.r - 1) { o.dead = true; hurt(); }
+  }
+  S.orbs = S.orbs.filter(o => !o.dead);
+  for (const b of S.bits) { b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt; }
+  S.bits = S.bits.filter(b => b.t > 0);
+}
+function hurt() {
+  const p = S.p;
+  p.hp--; p.inv = 1.3; S.shake = .3; burst(p.x, p.y, C.gold, 22, 220); beep(90, .3, 'square', .07);
+  if (p.hp <= 0) { const e = S.fight; if (e) card(T('Трата победила'), `${e.cat} −${fmt(e.sum)}. ${T('Попробуйте ещё раз.')}`, T('Повторить'), () => fight(e)); else card(T('Вас выбросило'), `${LEVELS[level].name}. ${T('Попробуйте ещё раз.')}`, T('Повторить'), () => { load(level); play(); }, true); }
+}
+function win() {
+  beep(660, .3, 'triangle', .07);
+  const e = S.fight;
+  if (e) {
+    if (e.id) beat(e.id);
+    const back = e.cb ? ' ' + T('Кешбэк {0} бил за вас.', fmt(e.back)) : '';
+    const done = beaten(), next = bills().find(x => !done.has(x.id));
+    return card(T('Трата побеждена'), T('{0} за {1} с.', `${e.cat} −${fmt(e.sum)}`, Math.round(S.time)) + back, next ? T('Дальше: {0}', `${next.cat} −${fmt(next.sum)}`) : T('К списку'), next ? () => fight(next) : close);
+  }
+  if (level === LEVELS.length - 1) card(T('Сейф взломан'), T('Кредит повержен. Долг месяца закрыт.'), T('Сначала'), () => intro(0), true);
+  else card(T('Замок открыт'), T('{0} за {1} с.', LEVELS[level].name, Math.round(S.time)), T('Дальше'), () => intro(level + 1), true);
+}
+
+// ---- рисование ----
+const box = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
+const disc = (x, y, r, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); };
+const word = (t, x, y, s, color) => { ctx.fillStyle = color; ctx.font = `800 ${s}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y); };
+function foe(f) {
+  const flash = f.hit > 0, pink = flash ? C.red : C.ink;
+  ctx.save(); ctx.translate(f.x, f.y); ctx.lineWidth = 2.5; ctx.strokeStyle = pink; ctx.fillStyle = flash ? C.red : C.paper2;
+  if (f.type === 'fee') { disc(0, 0, f.r, ctx.fillStyle); ctx.stroke(); word('%', 0, 1, 15, C.ink); }
+  if (f.type === 'bag') { ctx.beginPath(); ctx.moveTo(-11, -6); ctx.lineTo(11, -6); ctx.lineTo(15, 15); ctx.lineTo(-15, 15); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -6, 7, Math.PI, 0); ctx.stroke(); word('!', 0, 5, 13, C.ink); }
+  if (f.type === 'sub') { disc(0, 0, f.r, ctx.fillStyle); ctx.setLineDash([9, 6]); ctx.lineDashOffset = -f.a * 30; ctx.stroke(); word('∞', 0, 1, 20, C.ink); }
+  if (f.type === 'atm') { box(-15, -17, 30, 34, 6); ctx.fill(); ctx.stroke(); ctx.fillStyle = C.ink; ctx.fillRect(-9, -10, 18, 9); word('₴', 0, 8, 13, C.ink); }
+  if (f.type === 'key') { ctx.strokeStyle = flash ? C.red : C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(-6, 0, 7, 0, 7); ctx.moveTo(1, 0); ctx.lineTo(14, 0); ctx.lineTo(14, 7); ctx.moveTo(8, 0); ctx.lineTo(8, 5); ctx.stroke(); }
+  if (f.type === 'core') {
+    disc(0, 0, f.r, flash ? C.red : C.paper2); ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.stroke();
+    ctx.rotate(f.a); ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; ctx.moveTo(Math.cos(a) * 16, Math.sin(a) * 16); ctx.lineTo(-Math.cos(a) * 16, -Math.sin(a) * 16); } ctx.stroke(); disc(0, 0, 5, C.gold); ctx.rotate(-f.a);
+    if (shielded()) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 6; i++) { const a = i * Math.PI / 3 - f.a * .5; ctx.lineTo(Math.cos(a) * 34, Math.sin(a) * 34); } ctx.stroke(); }
+  }
+  if (f.type === 'boss') {
+    ctx.rotate(Math.sin(f.a * 2) * .12); box(-52, -34, 104, 68, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.gold; ctx.fillRect(-40, -20, 18, 14);
+    ctx.strokeStyle = C.red; ctx.beginPath(); ctx.moveTo(-4, -18); ctx.lineTo(12, -10); ctx.moveTo(36, -18); ctx.lineTo(20, -10); ctx.stroke(); disc(6, -5, 4, C.paper2); disc(26, -5, 4, C.paper2);
+    word(T('КРЕДИТ'), 0, 18, 15, C.ink);
+  }
+  if (f.type === 'exp') {
+    const c = f.kind;
+    ctx.lineWidth = 3;
+    const line = (...pts) => { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.stroke(); };
+    const shape = (...pts) => { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+    const face = y => { line(-14, y - 7, -5, y - 3); line(14, y - 7, 5, y - 3); disc(-8, y + 2, 2.8, ctx.strokeStyle); disc(8, y + 2, 2.8, ctx.strokeStyle); };
+    if (c === 'cafe') { shape(-26, -18, 22, -18, 17, 26, -21, 26); ctx.beginPath(); ctx.arc(24, -2, 11, -1.4, 1.6); ctx.stroke(); for (const x of [-14, -2, 10]) line(x, -24, x + 5, -31 - Math.sin(f.a * 4 + x) * 3, x, -39); face(0); }
+    else if (c === 'shop') { shape(-28, -12, 28, -12, 34, 30, -34, 30); ctx.beginPath(); ctx.arc(0, -12, 15, Math.PI, 0); ctx.stroke(); face(7); }
+    else if (c === 'ride') { box(-34, -24, 68, 44, 9); ctx.fill(); ctx.stroke(); line(-34, 2, 34, 2); disc(-18, 24, 8, ctx.strokeStyle); disc(18, 24, 8, ctx.strokeStyle); face(-11); }
+    else if (c === 'home') { shape(0, -34, 34, -6, 26, -6, 26, 28, -26, 28, -26, -6, -34, -6); face(6); }
+    else if (c === 'gift') { box(-28, -16, 56, 44, 4); ctx.fill(); ctx.stroke(); line(0, -16, 0, -4); line(0, 18, 0, 28); ctx.beginPath(); ctx.arc(-9, -23, 8, 0, 7); ctx.arc(9, -23, 8, 0, 7); ctx.stroke(); face(6); }
+    else if (c === 'fun') { const pts = []; for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 + f.a, r = i % 2 ? 24 : 36; pts.push(Math.cos(a) * r, Math.sin(a) * r); } shape(...pts); face(0); }
+    else { shape(-24, -30, 24, -30, 24, 28, 16, 22, 8, 28, 0, 22, -8, 28, -16, 22, -24, 28); face(-2); }
+    word(`−${fmt(S.fight.sum)}`, 0, 47, 15, C.red);
+  }
+  ctx.restore();
+  if (f.type !== 'boss' && f.type !== 'exp' && f.hp < f.max) { ctx.fillStyle = C.red; ctx.fillRect(f.x - f.r, f.y + f.r + 5, f.r * 2 * f.hp / f.max, 3); }
+}
+function draw() {
+  if (!S) return;
+  const { k, ox, oy, d = 1, cw = 0, ch = 0 } = view, p = S.p;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.fillStyle = C.ink; ctx.fillRect(0, 0, cw, ch);
+  const sh = S.shake * 14;
+  ctx.translate(ox + (Math.random() - .5) * sh, oy + (Math.random() - .5) * sh); ctx.scale(k, k);
+  const floor = ctx.createRadialGradient(200, 280, 40, 200, 280, 380); floor.addColorStop(0, C.paper); floor.addColorStop(1, C.paper2);
+  ctx.fillStyle = floor; ctx.fillRect(0, 0, W, H);
+  // разлиновка расходной книги
+  ctx.fillStyle = C.line;
+  for (let y = 40; y < H; y += 26) ctx.fillRect(0, y, W, 1);
+  ctx.fillStyle = C.red; ctx.globalAlpha = .35; ctx.fillRect(34, 0, 1.5, H); ctx.fillRect(38, 0, 1.5, H); ctx.globalAlpha = 1;
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+  for (const w of S.walls) { box(w.x, w.y, w.w, w.h, 7); ctx.fillStyle = C.line; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5; ctx.stroke(); disc(w.x + 7, w.y + 7, 2, C.ink); disc(w.x + w.w - 7, w.y + w.h - 7, 2, C.ink); }
+  for (const s of S.stacks) for (let i = 0; i < Math.ceil(s.hp / 2); i++) { ctx.fillStyle = C.gold; box(s.x + 1, s.y + 18 - i * 8, 24, 7, 3); ctx.fill(); }
+  for (const b of S.bits) { ctx.globalAlpha = Math.min(1, b.t * 3); ctx.fillStyle = b.color; ctx.fillRect(b.x - 2, b.y - 2, 4, 4); }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = S.dmg > 1 ? C.gold : C.ink; ctx.lineWidth = S.dmg > 1 ? 4.5 : 3; ctx.lineCap = 'round'; ctx.beginPath();
+  for (const s of S.shots) { ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * .018, s.y - s.vy * .018); }
+  ctx.stroke();
+  S.foes.forEach(foe);
+  for (const o of S.orbs) { ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(Math.PI / 4); ctx.fillStyle = C.red; ctx.fillRect(-4.5, -4.5, 9, 9); ctx.fillStyle = C.paper2; ctx.fillRect(-2, -2, 4, 4); ctx.restore(); }
+  if (p.inv <= 0 || Math.floor(p.inv * 12) % 2) {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(p.x + Math.cos(p.a) * 9, p.y + Math.sin(p.a) * 9); ctx.lineTo(p.x + Math.cos(p.a) * 17, p.y + Math.sin(p.a) * 17); ctx.stroke();
+    disc(p.x, p.y, p.r + 1, C.gold); word('₴', p.x, p.y + 1, 14, C.paper2);
+  }
+  for (let i = 0; i < p.hp; i++) disc(16 + i * 17, 545, 6, C.gold);
+  ctx.textAlign = 'right'; ctx.fillStyle = C.ink; ctx.font = '700 12px system-ui,sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText(S.fight ? T('Бой с тратой') : `${level + 1}/5 · ${LEVELS[level].name}`, W - 10, 545);
+  const boss = S.foes.find(f => f.type === 'boss' || f.type === 'exp');
+  if (boss) { ctx.fillStyle = C.line; ctx.fillRect(60, 12, 280, 8); ctx.fillStyle = C.red; ctx.fillRect(60, 12, 280 * Math.max(0, boss.hp) / boss.max, 8);
+    if (S.fight) word(`${S.fight.cat}${S.fight.cb ? ` · ${T('кешбэк: урон ×{0}', comma(S.dmg))}` : ''}`, 200, 30, 12, S.fight.cb ? C.gold : C.ink); }
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  for (const s of [sticks.move, sticks.aim]) {
+    if (!s) continue;
+    const dx = s.x - s.sx, dy = s.y - s.sy, l = Math.max(1, Math.hypot(dx, dy) / 36);
+    ctx.strokeStyle = C.mute; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(s.sx, s.sy, 36, 0, 7); ctx.stroke(); disc(s.sx + dx / l, s.sy + dy / l, 15, C.mute);
+  }
+}
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min(.033, (now - last) / 1000); last = now;
+  step(dt); draw();
+  if (running) frame = requestAnimationFrame(loop);
+}
+
+// ---- управление и окно боя ----
+const local = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width }; };
+const toWorld = pt => { mouse.x = (pt.x - view.ox) / view.k; mouse.y = (pt.y - view.oy) / view.k; };
+const down = e => {
+  if (!running) return;
+  const pt = local(e);
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  if (e.pointerType === 'mouse') { mouse.down = true; toWorld(pt); return; }
+  sticks[pt.x < pt.w / 2 ? 'move' : 'aim'] = { id: e.pointerId, sx: pt.x, sy: pt.y, x: pt.x, y: pt.y };
+};
+const moveTo = e => {
+  const pt = local(e);
+  if (e.pointerType === 'mouse') return toWorld(pt);
+  for (const s of [sticks.move, sticks.aim]) if (s && s.id === e.pointerId) { s.x = pt.x; s.y = pt.y; }
+};
+const up = e => {
+  if (e.pointerType === 'mouse') { mouse.down = false; return; }
+  for (const side of ['move', 'aim']) if (sticks[side] && sticks[side].id === e.pointerId) sticks[side] = null;
+};
+const keyDown = e => {
+  if (!root) return;
+  if (e.code === 'Escape') return close();
+  if (!running) return;
+  keys[e.code] = true;
+  if (e.code === 'Space') { dash(); e.preventDefault(); }
+  if (e.code.startsWith('Arrow')) e.preventDefault();
+};
+const keyUp = e => { keys[e.code] = false; };
+const release = () => { for (const k in keys) keys[k] = false; mouse.down = false; };
+const resized = () => { size(); if (!running) draw(); };
+
+function open() {
+  if (root) return;
+  const css = getComputedStyle(document.documentElement), v = (n, d) => css.getPropertyValue(n).trim() || d;
+  Object.assign(C, { paper: v('--paper', '#dad4bb'), paper2: v('--paper2', '#d1cbb0'), ink: v('--ink', '#454138'), mute: v('--mute', '#7d7866'), line: v('--line', '#b4af9a'), red: v('--red', '#8c4b3f') });
+  C.gold = '#a97f1d';
+  canvas = h('canvas'); ctx = canvas.getContext('2d');
+  over = h('div', { class: 'arena-over' });
+  const sound = h('button', { type: 'button', onclick: () => { muted = !muted; sound.textContent = muted ? T('Звук: нет') : T('Звук: да'); } }, muted ? T('Звук: нет') : T('Звук: да'));
+  root = h('div', { id: 'arena', role: 'dialog', 'aria-modal': 'true' },
+    h('div', { class: 'arena-bar' }, sound, h('button', { type: 'button', class: 'arena-close', onclick: close }, '✕ ' + T('Закрыть'))),
+    h('div', { class: 'arena-stage' }, canvas, over),
+    h('div', { class: 'arena-bar' }, h('small', {}, T('Левый палец двигает, правый целится. На компьютере: WASD, мышь, пробел.')),
+      h('button', { type: 'button', class: 'arena-dash', onpointerdown: e => { e.preventDefault(); dash(); } }, T('Рывок'))));
+  canvas.onpointerdown = down; canvas.onpointermove = moveTo; canvas.onpointerup = canvas.onpointercancel = up;
+  document.body.append(root);
+  addEventListener('keydown', keyDown); addEventListener('keyup', keyUp); addEventListener('blur', release); addEventListener('resize', resized);
+}
+function close() {
+  if (!root) return;
+  running = false; cancelAnimationFrame(frame); release(); sticks.move = sticks.aim = null;
+  removeEventListener('keydown', keyDown); removeEventListener('keyup', keyUp); removeEventListener('blur', release); removeEventListener('resize', resized);
+  root.remove(); root = null; S = null;
+  render();
+}
+
+// страница «Бои» в программе
+const own = { cat: '', sum: '', cb: '0' };
+function page() {
+  const done = beaten(), list = bills(), cats = D.categories.filter(c => c.type === 'expense');
+  if (!cats.some(c => c.id === own.cat)) own.cat = (cats[0] || {}).id;
+  const select = (label, opts, key) => h('select', { 'aria-label': label, onchange: e => { own[key] = e.target.value; } }, options(opts, own[key]));
+  const sum = h('input', { type: 'text', inputmode: 'decimal', placeholder: T('сумма'), 'aria-label': T('сумма'), value: own.sum, oninput: e => { own.sum = e.target.value; } });
+  return [
+    h('h3', {}, T('Против кого сражаемся?')),
+    list.length ? h('div', { class: 'bills' }, list.map(e => h('button', { type: 'button', class: done.has(e.id) ? 'done' : '', onclick: () => fight(e) },
+      h('span', {}, `${done.has(e.id) ? '✓ ' : ''}${e.cat}${e.note ? ' · ' + e.note : ''}`), h('strong', {}, '−' + fmt(e.sum)),
+      h('small', {}, `${e.date.slice(8)}.${e.date.slice(5, 7)} · ${e.cb ? T('кешбэк {0}% → урон ×{1}', comma(Math.round(e.cb * 10) / 10), comma(dmgOf(e.cb))) : T('без кешбэка')}`))))
+      : h('p', { class: 'mute' }, T('Пока расходов нет: запишите первый, и он станет боссом.')),
+    h('h3', {}, T('Своя трата')),
+    cats.length ? h('div', { class: 'bar own' }, select(T('Категория'), cats.map(c => [c.id, c.name]), 'cat'), sum,
+      select(T('Кешбэк'), [['0', T('без кешбэка')], ['1', '1%'], ['2', '2%'], ['5', '5%']], 'cb'),
+      h('button', { type: 'button', onclick: () => {
+        const v = Core.parseAmount(own.sum);
+        if (!(v > 0)) return sum.focus();
+        const c = catOf(own.cat);
+        fight({ cat: c.name, shape: shapeOf(c), sum: v, cb: +own.cb, back: Math.round(v * +own.cb) / 100 });
+      } }, T('Бой'))) : '',
+    h('div', { class: 'bar' }, h('button', { type: 'button', onclick: () => intro(0) }, T('Уровни сейфа 1–5')))
+  ];
+}
+return { page, close, intro, fight, bills, debug: () => ({ running, level, S }) };
+})();
+
+</script>
+<script>
+const PAGES = [['home', T('Обзор')], ['list', T('Операции')], ['compare', T('Сравнение')], ['recurring', T('Платежи')], ['fights', T('Бои')], ['accounts', T('Счета')], ['goals', T('Цели')], ['manage', T('Категории')], ['settings', T('Настройки')]];
 const KINDS = [['day', T('День')], ['week', T('Неделя')], ['month', T('Месяц')], ['year', T('Год')], ['all', T('Всё время')], ['custom', T('Период')]];
 const today = () => Core.iso(new Date());
-const ui = { page: 'home', kind: 'month', anchor: today(), custom: ['', ''], pie: 'expense', q: '', type: '', categoryId: '', accountId: '', sort: 'date', a: today().slice(0, 7), b: Core.shift('month', today(), -1).slice(0, 7) };
+const ui = { view: 'feed', day: null, page: 'home', kind: 'month', anchor: today(), custom: ['', ''], pie: 'expense', q: '', type: '', categoryId: '', accountId: '', sort: 'date', a: today().slice(0, 7), b: Core.shift('month', today(), -1).slice(0, 7) };
 let state, D;
 const base = () => D.settings.base;
 const catOf = id => D.categories.find(c => c.id === id) || { name: T('Корректировка'), color: '#888' };
@@ -1844,20 +2289,59 @@ const txRow = t => api.web ? h('div', { class: 'row', onclick: () => editTx(t) }
   h('span', { class: t.type }, (t.type === 'expense' ? '−' : '+') + money(t.amount, t.currency)),
   h('button', { onclick: () => editTx(t) }, '✎'));
 
+// компактная лента: шапка месяца с итогами, дата слева — только у первой операции дня
 function grouped(list) {
   if (!list.length) return [h('p', { class: 'mute' }, T('Здесь пока нет операций.'))];
-  const out = []; let day = '';
-  const shown = list.slice(0, 500);
+  const out = []; let day = '', month = '';
+  const shown = list.slice(0, 500), byDate = ui.sort === 'date';
   for (const t of shown) {
-    if (ui.sort === 'date' && t.date !== day) {
-      day = t.date;
-      const s = Core.totals(D, list.filter(x => x.date === day));
-      out.push(h('div', { class: 'day' }, h('span', {}, dayName(day)), h('span', {}, `−${money(s.expense, base())}  +${money(s.income, base())}`)));
+    if (byDate && t.date.slice(0, 7) !== month) {
+      month = t.date.slice(0, 7);
+      const s = Core.totals(D, list.filter(x => x.date.startsWith(month)));
+      out.push(h('div', { class: 'day' }, h('span', {}, monthName(month)),
+        h('span', {}, [s.expense && '−' + money(s.expense, base()), s.income && '+' + money(s.income, base())].filter(Boolean).join('  '))));
     }
-    out.push(txRow(t));
+    const row = txRow(t), first = t.date !== day;
+    day = t.date;
+    row.classList.add('tx');
+    if (first || !byDate) row.classList.add('first');
+    row.prepend(h('time', { datetime: t.date }, first || !byDate ? h('b', {}, String(+t.date.slice(8))) : '', first || !byDate ? h('i', {}, weekday(t.date)) : ''));
+    out.push(row);
   }
   if (list.length > shown.length) out.push(h('p', { class: 'mute' }, T('Показаны {0} из {1}. Сузьте период или поиск.', shown.length, list.length)));
   return out;
+}
+const weekday = d => new Intl.DateTimeFormat(LOCALE, { weekday: 'short' }).format(Core.fromISO(d));
+
+// календарь месяца: чем больше расход за день, тем гуще клетка
+function calendar(list) {
+  const month = ui.anchor.slice(0, 7), first = Core.fromISO(month + '-01');
+  const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const key = n => `${month}-${String(n).padStart(2, '0')}`;
+  const spent = {};
+  for (let n = 1; n <= days; n++) spent[n] = Core.totals(D, list.filter(t => t.date === key(n)));
+  const max = Math.max(1, ...Object.values(spent).map(s => s.expense));
+  if (ui.day === null || (ui.day && !ui.day.startsWith(month))) ui.day = month === today().slice(0, 7) ? today() : '';   // '' — день сняли нажатием
+  const short = v => v >= 10000 ? Math.round(v / 1000) + 'k' : String(Math.round(v));
+  const cells = [];
+  for (let i = 0; i < 7; i++) cells.push(h('span', { class: 'wd' }, weekday(`2024-01-0${i + 1}`)));
+  for (let i = 0; i < lead; i++) cells.push(h('span', {}));
+  for (let n = 1; n <= days; n++) {
+    const s = spent[n], date = key(n);
+    cells.push(h('button', { type: 'button', class: 'cell' + (date === ui.day ? ' on' : '') + (date === today() ? ' now' : ''), 'aria-label': dayName(date),
+      style: s.expense ? `--heat:${Math.round(12 + s.expense / max * 48)}%` : '', onclick: () => { ui.day = date === ui.day ? '' : date; render(); } },
+      h('b', {}, String(n)), h('small', { class: 'expense' }, s.expense ? short(s.expense) : ''), h('small', { class: 'income' }, s.income ? '+' + short(s.income) : '')));
+  }
+  const total = Core.totals(D, list);
+  return [h('div', { class: 'cal' }, cells),
+    h('div', { class: 'row total' }, h('span', { class: 'grow' }, T('Расходы за месяц')), h('b', { class: 'expense' }, '−' + money(total.expense, base()))),
+    ui.day ? dayRows(list.filter(t => t.date === ui.day)) : h('p', { class: 'mute' }, T('Нажмите на день, чтобы увидеть его операции.'))].flat();
+}
+// под календарём шапка называет выбранный день, а не месяц
+function dayRows(list) {
+  const rows = grouped(list);
+  if (list.length) rows[0].firstChild.textContent = dayName(ui.day);
+  return rows;
 }
 
 function periodBar() {
@@ -1865,7 +2349,8 @@ function periodBar() {
   const label = ui.kind === 'month' ? monthName(ui.anchor.slice(0, 7)) : ui.kind === 'year' ? ui.anchor.slice(0, 4) : ui.kind === 'day' ? dayName(from) : ui.kind === 'week' ? `${from} — ${to}` : '';
   const go = dir => { ui.anchor = Core.shift(ui.kind, ui.anchor, dir); render(); };
   const edge = i => h('input', { type: 'date', value: ui.custom[i], onchange: e => { ui.custom[i] = e.target.value; render(); } });
-  return h('div', { class: 'bar' }, ...KINDS.map(([k, n]) => h('button', { class: ui.kind === k ? 'on' : '', onclick: () => { ui.kind = k; render(); } }, n)),
+  const months = ui.page === 'list' && ui.view === 'calendar';
+  return h('div', { class: 'bar' }, ...(months ? [] : KINDS).map(([k, n]) => h('button', { class: ui.kind === k ? 'on' : '', onclick: () => { ui.kind = k; render(); } }, n)),
     label ? h('span', {}, h('button', { onclick: () => go(-1) }, '‹'), ' ', label, ' ', h('button', { onclick: () => go(1) }, '›')) : '',
     ui.kind === 'custom' ? [edge(0), edge(1)] : '');
 }
@@ -2055,19 +2540,23 @@ const pages = {
   list() {
     const box = h('div');
     const names = Object.fromEntries(D.categories.map(c => [c.id, c.name]));
+    const cal = ui.view === 'calendar';
+    if (cal) ui.kind = 'month';
     const draw = () => {
       const l = Core.filter(current(), { q: ui.q, type: ui.type, categoryId: ui.categoryId, accountId: ui.accountId, names });
       if (ui.sort === 'amount') l.sort((a, b) => (Core.valueOf(D.settings, b) || 0) - (Core.valueOf(D.settings, a) || 0));
-      box.replaceChildren(...grouped(l));
+      box.replaceChildren(...(cal ? calendar(l) : grouped(l)));
     };
     const pick = (key, list) => h('select', { onchange: e => { ui[key] = e.target.value; draw(); } }, options(list, ui[key]));
+    if (cal) ui.sort = 'date';
     draw();
-    return [periodBar(), h('div', { class: 'bar' },
+    const view = (v, name) => h('button', { class: ui.view === v ? 'on' : '', onclick: () => { ui.view = v; render(); } }, name);
+    return [h('div', { class: 'bar views' }, view('feed', T('Лента')), view('calendar', T('Календарь'))), periodBar(), h('div', { class: 'bar' },
       h('input', { placeholder: T('Поиск'), value: ui.q, oninput: e => { ui.q = e.target.value; draw(); } }),
       pick('type', [['', T('Все типы')], ['expense', T('Расходы')], ['income', T('Доходы')]]),
       pick('categoryId', [['', T('Все категории')], ...D.categories.map(c => [c.id, c.name + (c.type === 'income' ? T(' (доход)') : '')])]),
       pick('accountId', [['', T('Все счета')], ...D.accounts.map(a => [a.id, a.name])]),
-      pick('sort', [['date', T('По дате')], ['amount', T('По сумме')]])), box];
+      cal ? '' : pick('sort', [['date', T('По дате')], ['amount', T('По сумме')]])), box];
   },
   compare() {
     const of = m => D.transactions.filter(t => t.date.startsWith(m));
@@ -2082,6 +2571,7 @@ const pages = {
         ids.map(id => h('tr', {}, h('td', {}, catOf(id).name), h('td', {}, money(val(A, id), base())), h('td', {}, money(val(B, id), base())), diff(val(A, id), val(B, id)))),
         h('tr', {}, h('td', {}, T('Итого')), h('td', {}, money(sum(A), base())), h('td', {}, money(sum(B), base())), diff(sum(A), sum(B))))];
   },
+  fights: () => Arena.page(),
   recurring() {
     const items = D.recurring.map(r => ({ r, p: Core.plan(D, r) })).sort((a, b) => a.p.done - b.p.done || a.r.next.localeCompare(b.r.next));
     const finite = items.filter(x => x.p.total && x.r.type === 'expense' && !x.p.done);
@@ -2117,17 +2607,17 @@ const pages = {
   settings() {
     const cur = h('select', { onchange: e => { D.settings.base = e.target.value; save(); } }, options([...new Set(['UAH', 'USD', 'EUR', 'PLN', 'GBP', base()])].map(c => [c, c]), base()));
     const pass = h('input', { type: 'password', placeholder: state.hasPassword ? T('Новый пароль (пусто: убрать)') : T('Новый пароль') });
-    return [h('h3', {}, 'Мова / Язык'), h('div', { class: 'bar' }, [['uk', 'Українська'], ['ru', 'Русский']].map(([k, n]) => h('button', { class: I18n.get() === k ? 'on' : '', onclick: () => api.setLang(k) }, n))),
+    return [h('h3', {}, T('Язык')), h('div', { class: 'bar' }, [['uk', 'Українська'], ['ru', 'Русский']].map(([k, n]) => h('button', { class: I18n.get() === k ? 'on' : '', onclick: () => api.setLang(k) }, n))),
       h('h3', {}, T('Тема')), themeButtons(Theme.nier), h('h3', {}, T('Обычные')), themeButtons(Theme.modern),
-      h('div', { class: 'bar' }, h('button', { onclick: () => splash(true) }, T('Показать заставку'))),
+      h('div', { class: 'bar' }, h('button', { onclick: () => splash(true) }, T('Показать заставку')), window.LEDGER_GIFT ? Gift.button() : ''),
       h('h3', {}, T('Проценты кешбэка')), h('div', { class: 'bar' }, cashbackPcts().map(p => h('button', { 'aria-label': T('Удалить') + ' ' + pctName(p), onclick: async () => { D.settings.cashbackPcts = cashbackPcts().filter(x => x !== p); await save(); } }, pctName(p) + '  ×'))),
       h('h3', {}, T('Перенос данных')), h('div', { class: 'bar' }, h('button', { onclick: importFile }, T('Загрузить копию с телефона / Excel / CSV')), h('button', { onclick: () => api.exportFile() }, T('Выгрузить всё в CSV'))),
       h('div', { class: 'bar' }, h('button', { class: D.settings.countAdjust ? 'on' : '', onclick: () => { D.settings.countAdjust = !D.settings.countAdjust; save(); } }, T('Считать корректировки баланса в доходах и расходах'))),
       h('h3', {}, T('Валюта')), h('div', { class: 'bar' }, cur, h('button', { onclick: () => updateRates(true) }, T('Обновить курсы НБУ')), h('span', { class: 'mute' }, rateLine() || T('курсы ещё не загружены'))),
-      h('p', { class: 'mute' }, T('Курс НБУ обновляется сам: при запуске и раз в час.') + (api.web ? T(' Ещё он приходит с ноутбука при синхронизации.') : '')),
-      ...syncSection(),
+      h('p', { class: 'mute' }, T('Курс НБУ обновляется сам: при запуске и раз в час.') + (api.web && !window.LEDGER_GIFT ? T(' Ещё он приходит с ноутбука при синхронизации.') : '')),
+      ...(window.LEDGER_GIFT ? [] : syncSection()),
       h('h3', {}, T('Пароль')), h('div', { class: 'bar' }, pass, h('button', { onclick: async () => { await api.setPassword(pass.value); await refresh(); alert(state.hasPassword ? (api.web ? T('Пароль установлен. Он закрывает вход, но не шифрует данные в памяти телефона.') : T('Пароль установлен. Он закрывает вход, но не шифрует файл на диске.')) : T('Пароль убран.')); } }, T('Применить'))),
-      api.web ? h('p', { class: 'mute' }, T('Виджет на экране iPhone для такого приложения сделать нельзя.')) : [h('h3', {}, 'Windows'), h('div', { class: 'bar' }, h('button', { class: state.autostart ? 'on' : '', onclick: async () => { await api.autostart(!state.autostart); await refresh(); } }, T('Виджет при включении ноутбука')), h('button', { onclick: async () => alert(await api.shortcut() ? T('Ярлык создан.') : T('Не получилось создать ярлык.')) }, T('Ярлык на рабочем столе')))]];
+      window.LEDGER_GIFT ? '' : api.web ? h('p', { class: 'mute' }, T('Виджет на экране iPhone для такого приложения сделать нельзя.')) : [h('h3', {}, 'Windows'), h('div', { class: 'bar' }, h('button', { class: state.autostart ? 'on' : '', onclick: async () => { await api.autostart(!state.autostart); await refresh(); } }, T('Виджет при включении ноутбука')), h('button', { onclick: async () => alert(await api.shortcut() ? T('Ярлык создан.') : T('Не получилось создать ярлык.')) }, T('Ярлык на рабочем столе')))]];
   }
 };
 if (api.web) { PAGES.push(['add', T('Новая операция')]); pages.add = () => quickAdd(); }
@@ -2162,7 +2652,7 @@ async function updateRates(loud) {
 function sideAccounts() {
   const b = Core.balances(D);
   return h('div', { class: 'side' }, h('h3', {}, T('Счета')), D.accounts.filter(a => !a.archived || b[a.id]).map(a =>
-    tip(h('div', { class: 'acc' + (ui.page === 'list' && ui.accountId === a.id ? ' on' : ''), onclick: () => { Object.assign(ui, { page: 'list', accountId: a.id, kind: 'all' }); render(); } }, h('span', {}, a.name), h('span', {}, money(b[a.id], curOf(a)))),
+    tip(h('div', { class: 'acc' + (ui.page === 'list' && ui.accountId === a.id ? ' on' : ''), onclick: () => { Object.assign(ui, { page: 'list', accountId: a.id, kind: 'all', view: 'feed' }); render(); } }, h('span', {}, a.name), h('span', {}, money(b[a.id], curOf(a)))),
       () => [a.name, [T('Остаток'), money(b[a.id], curOf(a))], [T('Операций'), D.transactions.filter(t => t.accountId === a.id).length]])));
 }
 function render() {
